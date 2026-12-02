@@ -11,6 +11,9 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 - **Laporan Harian Panel Admin (`Routes`, `PostModel`, `AnalyticsService`, `Admin\Reports`, `admin/reports/index.php`, `admin/reports/print.php`)**: Menambahkan mode Laporan Harian beserta pengalih mode Bulanan dan Harian pada menu Laporan, rute `admin/reports/daily`, `admin/reports/daily/(:segment)`, dan `admin/reports/download-daily-pdf/(:segment)`, kueri `PostModel::getPostsByDate()`, normalisasi rentang tanggal pada `Reports::resolveDate()`, serta ekspor PDF harian melalui `AnalyticsService::generateDailyReportPdf()`.
 
+### Changed
+- **Tata Letak PDF Laporan Admin (`AnalyticsService`, `admin/reports/print.php`)**: Merapikan margin `@page`, header dua sisi dengan logo resmi `logo.png` (base64 data URI) dan ringkasan metrik, footer tetap dengan waktu cetak serta penomoran halaman `Halaman X dari Y` melalui canvas Dompdf, styling tabel ber-zebra striping dengan `page-break-inside: avoid`, serta pembersihan entitas HTML pada ringkasan berita.
+
 ### Fixed
 - **Urutan Data, Validasi Periode, dan Template PDF Laporan (`PostModel`, `Admin\Reports`, `admin/reports/index.php`, `admin/reports/print.php`)**: Menambahkan pengurutan `published_at DESC` pada `PostModel::getPostsByMonthYear()`, validasi rentang tahun dan bulan pada `Reports::resolvePeriod()` serta penyesuaian filter bulan di JavaScript, menonaktifkan tombol `Unduh Laporan PDF` saat data kosong, memperbaiki total lebar kolom tabel PDF dari 110% menjadi 100%, membersihkan kelas Bootstrap tidak terpakai dan pemotongan konten HTML mentah pada template PDF, serta memformat angka tampilan dan jumlah berita.
 

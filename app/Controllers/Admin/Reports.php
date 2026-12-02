@@ -72,9 +72,11 @@ class Reports extends BaseController
 
     private function buildPdfResponse(string $pdfContent, string $filename)
     {
+        $disposition = $this->request->getGet('download') === '1' ? 'attachment' : 'inline';
+
         return $this->response->setHeader('Content-Type', 'application/pdf')
             ->setBody($pdfContent)
-            ->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
+            ->setHeader('Content-Disposition', $disposition . '; filename="' . $filename . '"');
     }
 
     /**

@@ -46,15 +46,15 @@ $downloadUrl = $isDaily
     <?php endif; ?>
 
     <?php if (!empty($posts)): ?>
-        <a href="<?= $downloadUrl ?>" id="download-pdf-btn" class="inline-flex items-center justify-center h-10 px-4 bg-rose-600 text-white font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-rose-700 transition-all shadow-lg shadow-rose-900/20 w-full sm:w-auto">
+        <button type="button" id="download-pdf-btn" data-url="<?= $downloadUrl ?>" class="inline-flex items-center justify-center h-10 px-4 bg-rose-600 text-white font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-rose-700 transition-all shadow-lg shadow-rose-900/20 w-full sm:w-auto">
             <i class="fa-solid fa-fw fa-file-pdf mr-2" id="btn-icon"></i>
-            <div id="loading-spinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></div>
-            Unduh Laporan PDF
-        </a>
+            <span id="loading-spinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></span>
+            <span id="btn-label">Lihat Laporan PDF</span>
+        </button>
     <?php else: ?>
         <button type="button" disabled aria-disabled="true" class="inline-flex items-center justify-center h-10 px-4 bg-slate-200 text-slate-400 font-bold text-xs uppercase tracking-widest rounded-lg cursor-not-allowed opacity-75 w-full sm:w-auto">
             <i class="fa-solid fa-fw fa-file-pdf mr-2"></i>
-            Unduh Laporan PDF
+            Lihat Laporan PDF
         </button>
     <?php endif; ?>
 </div>
@@ -175,21 +175,62 @@ $downloadUrl = $isDaily
         const downloadBtn = document.getElementById('download-pdf-btn');
         const loadingSpinner = document.getElementById('loading-spinner');
         const btnIcon = document.getElementById('btn-icon');
+        const btnLabel = document.getElementById('btn-label');
 
-        if (downloadBtn) {
-            downloadBtn.addEventListener('click', function() {
-                downloadBtn.classList.add('opacity-50', 'pointer-events-none');
-                btnIcon.classList.add('hidden');
-                loadingSpinner.classList.remove('hidden');
-
-                // Re-enable button after a delay (simulating PDF generation start)
-                setTimeout(() => {
-                    downloadBtn.classList.remove('opacity-50', 'pointer-events-none');
-                    btnIcon.classList.remove('hidden');
-                    loadingSpinner.classList.add('hidden');
-                }, 10000);
-            });
+        if (!downloadBtn) {
+            return;
         }
+
+        downloadBtn.addEventListener('click', async function() {
+            const pdfUrl = downloadBtn.dataset.url;
+            if (!pdfUrl || downloadBtn.disabled) {
+                return;
+            }
+
+            downloadBtn.disabled = true;
+            downloadBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            btnIcon.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+            btnLabel.textContent = 'Memuat PDF...';
+
+            // Buka tab baru secara sinkron saat klik agar tidak diblokir popup blocker
+            const previewTab = window.open('about:blank', '_blank');
+            if (previewTab && !previewTab.closed) {
+                previewTab.document.title = 'Memuat Pratinjau Laporan PDF...';
+                previewTab.document.body.innerHTML = '<p style="font-family: sans-serif; color: #334155; padding: 24px;">Sedang menyiapkan pratinjau laporan PDF...</p>';
+            }
+
+            try {
+                const response = await fetch(pdfUrl, { credentials: 'same-origin' });
+                const contentType = response.headers.get('content-type') || '';
+
+                if (!response.ok || !contentType.includes('application/pdf')) {
+                    throw new Error('Respons server bukan berkas PDF.');
+                }
+
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+
+                if (previewTab && !previewTab.closed) {
+                    previewTab.location.href = blobUrl;
+                } else {
+                    window.location.href = pdfUrl;
+                }
+
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+            } catch (error) {
+                if (previewTab && !previewTab.closed) {
+                    previewTab.close();
+                }
+                alert('Gagal memuat pratinjau laporan PDF. Silakan coba lagi.');
+            } finally {
+                downloadBtn.disabled = false;
+                downloadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnIcon.classList.remove('hidden');
+                loadingSpinner.classList.add('hidden');
+                btnLabel.textContent = 'Lihat Laporan PDF';
+            }
+        });
     });
 </script>
 

@@ -296,7 +296,7 @@ $logoDataUri = $logo_data_uri ?? null;
                     <tr>
                         <td class="text-center"><?= $i++ ?></td>
                         <td><span class="post-title"><?= esc($post['title']) ?></span></td>
-                        <td><span class="post-summary"><?= esc(word_limiter($normalizedContent, 55)) ?></span></td>
+                        <td><span class="post-summary"><?= esc(word_limiter($normalizedContent, 55, '...')) ?></span></td>
                         <td><a href="<?= $postUrl ?>" target="_blank" rel="noopener noreferrer"><?= $postUrl ?></a></td>
                         <td class="text-right"><?= number_format((int) ($post['views'] ?? 0), 0, ',', '.') ?></td>
                         <td><?= format_date($post['published_at'], $dateFormat) ?></td>

@@ -75,6 +75,9 @@ $routes->group('admin', ['filter' => 'admin'], static function ($routes) {
     // Reports
     $routes->group('reports', static function ($routes) {
         $routes->get('/', 'Admin\Reports::index');
+        $routes->get('daily', 'Admin\Reports::daily');
+        $routes->get('daily/(:segment)', 'Admin\Reports::daily/$1');
+        $routes->get('download-daily-pdf/(:segment)', 'Admin\Reports::downloadDailyPdf/$1');
         $routes->get('(:num)/(:num)', 'Admin\Reports::index/$1/$2');
         $routes->get('download-pdf/(:num)/(:num)', 'Admin\Reports::downloadPdf/$1/$2');
     });

@@ -91,21 +91,52 @@ class AnalyticsService extends BaseService
         return $this->postModel->getPostsByMonthYear($month, $year);
     }
 
+    public function getPostsByDate(string $date): array
+    {
+        return $this->postModel->getPostsByDate($date);
+    }
+
     public function generateMonthlyReportPdf(string $year, string $month): string
     {
         $posts = $this->getPostsByMonthYear($month, $year);
-        
+
+        return $this->renderReportPdf(
+            $posts,
+            'Laporan Bulanan - ' . format_date($year . '-' . $month . '-01', 'month_year'),
+            'Tidak ada berita untuk bulan ini.',
+            'date_only'
+        );
+    }
+
+    public function generateDailyReportPdf(string $date): string
+    {
+        $posts = $this->getPostsByDate($date);
+
+        return $this->renderReportPdf(
+            $posts,
+            'Laporan Harian - ' . format_date($date, 'date_only'),
+            'Tidak ada berita untuk tanggal ini.',
+            'full'
+        );
+    }
+
+    /**
+     * Render daftar berita menjadi berkas PDF landscape A4 menggunakan Dompdf.
+     */
+    private function renderReportPdf(array $posts, string $reportTitle, string $emptyMessage, string $dateFormat): string
+    {
         $total_views = 0;
         foreach ($posts as $p) {
             $total_views += $p['views'];
         }
 
         $data = [
-            'posts'       => $posts,
-            'total_posts' => count($posts),
-            'total_views' => $total_views,
-            'year'        => $year,
-            'month'       => $month
+            'posts'         => $posts,
+            'total_posts'   => count($posts),
+            'total_views'   => $total_views,
+            'report_title'  => $reportTitle,
+            'empty_message' => $emptyMessage,
+            'date_format'   => $dateFormat,
         ];
 
         $html = view('admin/reports/print', $data);

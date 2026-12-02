@@ -7,6 +7,13 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [2026-12-02]
+### Added
+- **Laporan Harian Panel Admin (`Routes`, `PostModel`, `AnalyticsService`, `Admin\Reports`, `admin/reports/index.php`, `admin/reports/print.php`)**: Menambahkan mode Laporan Harian beserta pengalih mode Bulanan dan Harian pada menu Laporan, rute `admin/reports/daily`, `admin/reports/daily/(:segment)`, dan `admin/reports/download-daily-pdf/(:segment)`, kueri `PostModel::getPostsByDate()`, normalisasi rentang tanggal pada `Reports::resolveDate()`, serta ekspor PDF harian melalui `AnalyticsService::generateDailyReportPdf()`.
+
+### Fixed
+- **Urutan Data, Validasi Periode, dan Template PDF Laporan (`PostModel`, `Admin\Reports`, `admin/reports/index.php`, `admin/reports/print.php`)**: Menambahkan pengurutan `published_at DESC` pada `PostModel::getPostsByMonthYear()`, validasi rentang tahun dan bulan pada `Reports::resolvePeriod()` serta penyesuaian filter bulan di JavaScript, menonaktifkan tombol `Unduh Laporan PDF` saat data kosong, memperbaiki total lebar kolom tabel PDF dari 110% menjadi 100%, membersihkan kelas Bootstrap tidak terpakai dan pemotongan konten HTML mentah pada template PDF, serta memformat angka tampilan dan jumlah berita.
+
 ## [2026-11-24]
 ### Added
 - **Deteksi Duplikat Tag Berbasis AI (`GeminiService`, `TagService`, `Admin\Tags`, `admin/tags/index.php`)**: Menambahkan penyaringan kandidat duplikat di PHP (`TagService::getMergeCandidateTags()`), evaluasi semantik JSON ketat melalui `GeminiService::suggestTagMerges()`, endpoint `POST admin/tags/detect-duplicates` dan `POST admin/tags/merge-batch`, tombol `Deteksi Duplikat AI` beserta modal persetujuan admin pada halaman Kelola Tag, serta pengujian unit tambahan di `tests/unit/GeminiTagSuggestionTest.php`.

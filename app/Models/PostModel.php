@@ -163,6 +163,20 @@ class PostModel extends Model
         $posts = $this->where('status', 'published')
             ->where('MONTH(published_at)', $month)
             ->where('YEAR(published_at)', $year)
+            ->orderBy('published_at', 'DESC')
+            ->findAll();
+
+        return $this->addGAData($posts);
+    }
+
+    /**
+     * Ambil daftar berita terbit pada tanggal tertentu (YYYY-MM-DD).
+     */
+    public function getPostsByDate(string $date): array
+    {
+        $posts = $this->where('status', 'published')
+            ->where('DATE(published_at)', $date)
+            ->orderBy('published_at', 'DESC')
             ->findAll();
 
         return $this->addGAData($posts);

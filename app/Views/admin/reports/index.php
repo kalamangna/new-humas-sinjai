@@ -181,7 +181,17 @@ $downloadUrl = $isDaily
             return;
         }
 
-        downloadBtn.addEventListener('click', async function() {
+        function resetButton() {
+            downloadBtn.disabled = false;
+            downloadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            btnIcon.classList.remove('hidden');
+            loadingSpinner.classList.add('hidden');
+            btnLabel.textContent = 'Lihat Laporan PDF';
+        }
+
+        window.addEventListener('pageshow', resetButton);
+
+        downloadBtn.addEventListener('click', function() {
             const pdfUrl = downloadBtn.dataset.url;
             if (!pdfUrl || downloadBtn.disabled) {
                 return;
@@ -193,43 +203,44 @@ $downloadUrl = $isDaily
             loadingSpinner.classList.remove('hidden');
             btnLabel.textContent = 'Memuat PDF...';
 
-            // Buka tab baru secara sinkron saat klik agar tidak diblokir popup blocker
-            const previewTab = window.open('about:blank', '_blank');
-            if (previewTab && !previewTab.closed) {
-                previewTab.document.title = 'Memuat Pratinjau Laporan PDF...';
-                previewTab.document.body.innerHTML = '<p style="font-family: sans-serif; color: #334155; padding: 24px;">Sedang menyiapkan pratinjau laporan PDF...</p>';
+            // Buka URL PDF langsung (bukan blob:) agar nama berkas dari header Content-Disposition tetap dipakai saat diunduh
+            const previewTab = window.open(pdfUrl, '_blank');
+            if (!previewTab) {
+                window.location.href = pdfUrl;
+                return;
             }
+
+            let finished = false;
+            const complete = () => {
+                if (finished) {
+                    return;
+                }
+                finished = true;
+                clearInterval(pollTimer);
+                clearTimeout(fallbackTimer);
+                resetButton();
+            };
 
             try {
-                const response = await fetch(pdfUrl, { credentials: 'same-origin' });
-                const contentType = response.headers.get('content-type') || '';
-
-                if (!response.ok || !contentType.includes('application/pdf')) {
-                    throw new Error('Respons server bukan berkas PDF.');
-                }
-
-                const blob = await response.blob();
-                const blobUrl = URL.createObjectURL(blob);
-
-                if (previewTab && !previewTab.closed) {
-                    previewTab.location.href = blobUrl;
-                } else {
-                    window.location.href = pdfUrl;
-                }
-
-                setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-            } catch (error) {
-                if (previewTab && !previewTab.closed) {
-                    previewTab.close();
-                }
-                alert('Gagal memuat pratinjau laporan PDF. Silakan coba lagi.');
-            } finally {
-                downloadBtn.disabled = false;
-                downloadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                btnIcon.classList.remove('hidden');
-                loadingSpinner.classList.add('hidden');
-                btnLabel.textContent = 'Lihat Laporan PDF';
+                previewTab.addEventListener('load', complete, { once: true });
+            } catch (e) {
+                // Abaikan jika browser membatasi akses event pada tab baru
             }
+
+            const pollTimer = setInterval(() => {
+                try {
+                    if (
+                        previewTab.closed ||
+                        (previewTab.location.href !== 'about:blank' && previewTab.document.readyState === 'complete')
+                    ) {
+                        complete();
+                    }
+                } catch (e) {
+                    complete();
+                }
+            }, 300);
+
+            const fallbackTimer = setTimeout(complete, 15000);
         });
     });
 </script>

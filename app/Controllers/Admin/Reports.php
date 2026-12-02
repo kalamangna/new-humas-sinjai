@@ -48,7 +48,7 @@ class Reports extends BaseController
 
         try {
             $pdfContent = $this->analyticsService->generateMonthlyReportPdf((string) $period['year'], $period['monthStr']);
-            $filename = 'Laporan-Berita-' . $period['year'] . '-' . $period['monthStr'] . '.pdf';
+            $filename = 'laporan-bulanan-humas-sinjai-' . $period['year'] . '-' . $period['monthStr'] . '.pdf';
 
             return $this->buildPdfResponse($pdfContent, $filename);
         } catch (\Exception $e) {
@@ -62,7 +62,7 @@ class Reports extends BaseController
 
         try {
             $pdfContent = $this->analyticsService->generateDailyReportPdf($resolved['date']);
-            $filename = 'Laporan-Berita-Harian-' . $resolved['date'] . '.pdf';
+            $filename = 'laporan-harian-humas-sinjai-' . $resolved['date'] . '.pdf';
 
             return $this->buildPdfResponse($pdfContent, $filename);
         } catch (\Exception $e) {
@@ -73,10 +73,14 @@ class Reports extends BaseController
     private function buildPdfResponse(string $pdfContent, string $filename)
     {
         $disposition = $this->request->getGet('download') === '1' ? 'attachment' : 'inline';
+        $encodedFilename = rawurlencode($filename);
 
         return $this->response->setHeader('Content-Type', 'application/pdf')
             ->setBody($pdfContent)
-            ->setHeader('Content-Disposition', $disposition . '; filename="' . $filename . '"');
+            ->setHeader(
+                'Content-Disposition',
+                "{$disposition}; filename=\"{$filename}\"; filename*=UTF-8''{$encodedFilename}"
+            );
     }
 
     /**

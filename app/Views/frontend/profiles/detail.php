@@ -9,30 +9,15 @@
 <?= $this->section('content') ?>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
-    <!-- Breadcrumb -->
-    <nav class="flex mb-6" aria-label="Breadcrumb">
-        <ol class="flex flex-wrap items-center gap-y-2 gap-x-1 md:gap-x-3 text-[10px] font-black uppercase tracking-[0.3em]">
-            <li class="inline-flex items-center">
-                <a href="<?= base_url('/') ?>" class="text-slate-500 hover:text-blue-800 transition-colors">
-                    <i class="fa-solid fa-fw fa-house mr-2 text-blue-800"></i>Beranda
-                </a>
-            </li>
-            <li>
-                <div class="flex items-center">
-                    <i class="fa-solid fa-fw fa-chevron-right text-slate-300 text-[8px] mx-3"></i>
-                    <span class="text-slate-400 truncate max-w-[150px] md:max-w-none"><?= esc($seo['title']) ?></span>
-                </div>
-            </li>
-        </ol>
-    </nav>
+    <?= view('components/breadcrumb', ['items' => [['label' => $seo['title']]]]) ?>
 
     <?php if (!empty($profile)) : ?>
         <div class="max-w-4xl mx-auto">
-            <article class="bg-white rounded-3xl sm:rounded-[3rem] shadow-sm border border-slate-200 overflow-hidden">
+            <article class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="p-5 sm:p-8 md:p-16">
                     <!-- Profile Header -->
                     <div class="text-center mb-10">
-                        <div class="relative inline-block mb-10">
+                        <div class="inline-block mb-10">
                             <?php 
                                 $imgPath = $profile['image'] ?? '';
                                 $imgSrc = filter_var($imgPath, FILTER_VALIDATE_URL) ? $imgPath : (!empty($imgPath) ? base_url($imgPath) : '');
@@ -45,9 +30,6 @@
                                     <i class="fa-solid fa-fw fa-user text-slate-200 text-6xl md:text-8xl"></i>
                                 </div>
                             <?php endif; ?>
-                            
-                            <!-- Accent Shape -->
-                            <div class="absolute -bottom-4 -right-4 w-20 h-20 bg-blue-800/10 rounded-full blur-2xl -z-10"></div>
                         </div>
                         
                         <h1 class="text-2xl md:text-3xl font-black text-slate-900 mb-3 tracking-tight">

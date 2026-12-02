@@ -9,16 +9,22 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [2026-12-02]
 ### Added
+- **Komponen Reusable Halaman Publik (`components/social_links.php`, `components/breadcrumb.php`, `components/page_header.php`)**: Mengekstrak komponen murni tampilan untuk tautan media sosial, navigasi breadcrumb, dan header judul halaman lalu menerapkannya di seluruh halaman publik serta footer.
 - **Laporan Harian Panel Admin (`Routes`, `PostModel`, `AnalyticsService`, `Admin\Reports`, `admin/reports/index.php`, `admin/reports/print.php`)**: Menambahkan mode Laporan Harian beserta pengalih mode Bulanan dan Harian pada menu Laporan, rute `admin/reports/daily`, `admin/reports/daily/(:segment)`, dan `admin/reports/download-daily-pdf/(:segment)`, kueri `PostModel::getPostsByDate()`, normalisasi rentang tanggal pada `Reports::resolveDate()`, serta ekspor PDF harian melalui `AnalyticsService::generateDailyReportPdf()`.
 
 ### Changed
+- **Konsistensi UI Halaman Publik (`navbar.php`, `post_card.php`, `search/results.php`, `posts/detail.php`, `profiles/detail.php`, `pages/*`, `live/*`, `tags/index.php`)**: Menambahkan penanda aktif pada submenu Profil dan Live (desktop & mobile), mengganti placeholder pencarian menjadi contoh kata kunci, menyamakan empty state dan format paginasi pencarian tanpa nested card, menyeragamkan radius kartu ke `rounded-3xl`, menghapus elemen dekoratif non-fungsional, mengganti warna arbitrer tombol bagikan dengan token Tailwind standar, serta menambahkan `type="button"` dan tinggi minimum `min-h-10` pada tombol `Salin Kode`.
 - **Pratinjau PDF dan Spinner Tombol Laporan (`Admin\Reports`, `admin/reports/index.php`)**: Mengubah header `Content-Disposition` pada `Reports::buildPdfResponse()` menjadi `inline` secara default (dengan opsi `?download=1` untuk unduh langsung), mengubah tombol menjadi `Lihat Laporan PDF`, serta mengganti timer 10 detik statis dengan alur `fetch()` asinkron ke tab pratinjau agar spinner otomatis berhenti begitu PDF selesai dimuat.
 - **Tata Letak PDF Laporan Admin (`AnalyticsService`, `admin/reports/print.php`)**: Merapikan margin `@page`, header dua sisi dengan logo resmi `logo.png` (base64 data URI) dan ringkasan metrik, footer tetap dengan waktu cetak serta penomoran halaman `Halaman X dari Y` melalui canvas Dompdf, styling tabel ber-zebra striping dengan `page-break-inside: avoid`, serta pembersihan entitas HTML pada ringkasan berita.
 
 ### Fixed
+- **Status Pemutar Radio (`frontend/live/radio.php`)**: Menampilkan elemen status `#status-msg` agar informasi koneksi dan galat siaran terlihat oleh pengguna serta membersihkan referensi elemen DOM yang sudah tidak digunakan.
 - **Nama Berkas Unduhan dari Pratinjau PDF (`Admin\Reports`, `admin/reports/index.php`)**: Menstandardisasi nama berkas menjadi `laporan-bulanan-humas-sinjai-YYYY-MM.pdf` dan `laporan-harian-humas-sinjai-YYYY-MM-DD.pdf` dengan parameter `filename*=UTF-8''...` pada `Content-Disposition`, serta membuka URL HTTP PDF langsung di tab pratinjau (menggantikan `blob:` URL) agar penampil PDF browser tidak menyimpan berkas dengan nama UUID acak.
 - **Entitas Elipsis pada Ringkasan PDF Laporan (`admin/reports/print.php`)**: Menetapkan akhiran `'...'` secara eksplisit pada `word_limiter()` agar entitas default `&#8230;` tidak ter-escape ganda oleh `esc()` saat dirender ke PDF.
 - **Urutan Data, Validasi Periode, dan Template PDF Laporan (`PostModel`, `Admin\Reports`, `admin/reports/index.php`, `admin/reports/print.php`)**: Menambahkan pengurutan `published_at DESC` pada `PostModel::getPostsByMonthYear()`, validasi rentang tahun dan bulan pada `Reports::resolvePeriod()` serta penyesuaian filter bulan di JavaScript, menonaktifkan tombol `Unduh Laporan PDF` saat data kosong, memperbaiki total lebar kolom tabel PDF dari 110% menjadi 100%, membersihkan kelas Bootstrap tidak terpakai dan pemotongan konten HTML mentah pada template PDF, serta memformat angka tampilan dan jumlah berita.
+
+### Removed
+- **Blok Status Server Sidebar Admin (`sidebar_admin.php`, `layouts/admin.php`)**: Menghapus bagian footer `#sidebar-footer-content` (`Status Server`) pada sidebar admin beserta aturan CSS terkait.
 
 ## [2026-11-24]
 ### Added

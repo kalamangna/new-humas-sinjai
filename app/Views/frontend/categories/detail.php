@@ -10,41 +10,16 @@
 <?= $this->section('content') ?>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
-    <!-- Breadcrumb -->
-    <nav class="flex mb-6" aria-label="Breadcrumb">
-        <ol class="flex flex-wrap items-center gap-y-2 gap-x-1 md:gap-x-3 text-[10px] font-black uppercase tracking-[0.3em]">
-            <li class="inline-flex items-center">
-                <a href="<?= base_url('/') ?>" class="text-slate-500 hover:text-blue-800 transition-colors">
-                    <i class="fa-solid fa-fw fa-house mr-2 text-blue-800"></i>Beranda
-                </a>
-            </li>
-            <li>
-                <div class="flex items-center">
-                    <i class="fa-solid fa-fw fa-chevron-right text-slate-300 text-[8px] mx-3"></i>
-                    <a href="<?= base_url('categories') ?>" class="text-slate-500 hover:text-blue-800 transition-colors">Semua Kategori</a>
-                </div>
-            </li>
-            <li>
-                <div class="flex items-center">
-                    <i class="fa-solid fa-fw fa-chevron-right text-slate-300 text-[8px] mx-3"></i>
-                    <span class="text-slate-400 truncate max-w-[150px] md:max-w-none"><?= esc($category['name'] ?? 'Detail') ?></span>
-                </div>
-            </li>
-        </ol>
-    </nav>
+    <?= view('components/breadcrumb', ['items' => [
+        ['label' => 'Semua Kategori', 'url' => base_url('categories')],
+        ['label' => $category['name'] ?? 'Detail'],
+    ]]) ?>
 
-    <!-- Header Section -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6 border-b border-slate-200 pb-6">
-        <div>
-            <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight uppercase flex items-center">
-                Kategori: <?= esc($category['name'] ?? 'Kategori') ?>
-            </h1>
-            <?php if (!empty($category['description'])) : ?>
-                <p class="mt-2 text-slate-500 font-medium"><?= esc($category['description']) ?></p>
-            <?php endif; ?>
-        </div>
-        <div class="hidden md:block w-24 h-1.5 bg-blue-900 rounded-full shadow-lg shadow-blue-900/20"></div>
-    </div>
+    <?= view('components/page_header', [
+        'title'        => 'Kategori: ' . ($category['name'] ?? 'Kategori'),
+        'subtitle'     => $category['description'] ?? null,
+        'marginBottom' => 'mb-8',
+    ]) ?>
 
     <?php if (!empty($childCategories)) : ?>
         <div class="flex flex-wrap gap-2 mb-10">

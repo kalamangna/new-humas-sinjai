@@ -9,35 +9,12 @@
 <?= $this->section('content') ?>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
-    <!-- Breadcrumb -->
-    <nav class="flex mb-6" aria-label="Breadcrumb">
-        <ol class="flex flex-wrap items-center gap-y-2 gap-x-1 md:gap-x-3 text-[10px] font-black uppercase tracking-[0.3em]">
-            <li class="inline-flex items-center">
-                <a href="<?= base_url('/') ?>" class="text-slate-500 hover:text-blue-800 transition-colors">
-                    <i class="fa-solid fa-fw fa-house mr-2 text-blue-800"></i>Beranda
-                </a>
-            </li>
-            <li>
-                <div class="flex items-center">
-                    <i class="fa-solid fa-fw fa-chevron-right text-slate-300 text-[8px] mx-3"></i>
-                    <span class="text-slate-400 truncate max-w-[150px] md:max-w-none">Panduan Widget</span>
-                </div>
-            </li>
-        </ol>
-    </nav>
+    <?= view('components/breadcrumb', ['items' => [['label' => 'Panduan Widget']]]) ?>
 
-    <!-- Header Section -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-slate-200 pb-6">
-        <div>
-            <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight uppercase flex items-center">
-                Panduan Widget
-            </h1>
-        </div>
-        <div class="hidden md:block w-24 h-1.5 bg-blue-900 rounded-full shadow-lg shadow-blue-900/20"></div>
-    </div>
+    <?= view('components/page_header', ['title' => 'Panduan Widget']) ?>
 
     <div class="max-w-5xl mx-auto">
-        <div class="bg-white rounded-3xl sm:rounded-[3rem] shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="p-5 sm:p-8 md:p-16">
                 <!-- Description -->
                 <section class="mb-10">
@@ -80,7 +57,7 @@
                     <div>
                         <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">A. Tema Terang</h3>
                         <div class="relative group">
-                            <button class="copy-btn absolute top-4 right-4 px-4 py-2 bg-blue-800 text-white text-[10px] font-black uppercase tracking-widest rounded-lg opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all shadow-lg" data-target="code-light">Salin Kode</button>
+                            <button type="button" class="copy-btn absolute top-4 right-4 inline-flex items-center min-h-10 px-4 py-2 bg-blue-800 text-white text-[10px] font-black uppercase tracking-widest rounded-lg opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all shadow-lg" data-target="code-light">Salin Kode</button>
                             <pre id="code-light" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 pt-14 sm:p-6 sm:pt-14 lg:pt-6 overflow-x-auto text-xs font-mono text-slate-700 leading-relaxed shadow-inner"><code>&lt;!-- Gaya Visual Widget --&gt;
 &lt;link rel="stylesheet" href="https://humas.sinjaikab.go.id/v1/rss-widget/style.css"&gt;
 
@@ -101,7 +78,7 @@
                     <div>
                         <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">B. Tema Gelap</h3>
                         <div class="relative group">
-                            <button class="copy-btn absolute top-4 right-4 px-4 py-2 bg-blue-800 text-white text-[10px] font-black uppercase tracking-widest rounded-lg opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all shadow-lg" data-target="code-dark">Salin Kode</button>
+                            <button type="button" class="copy-btn absolute top-4 right-4 inline-flex items-center min-h-10 px-4 py-2 bg-blue-800 text-white text-[10px] font-black uppercase tracking-widest rounded-lg opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all shadow-lg" data-target="code-dark">Salin Kode</button>
                             <pre id="code-dark" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 pt-14 sm:p-6 sm:pt-14 lg:pt-6 overflow-x-auto text-xs font-mono text-slate-400 leading-relaxed shadow-inner"><code>&lt;!-- Gaya Visual Widget --&gt;
 &lt;link rel="stylesheet" href="https://humas.sinjaikab.go.id/v1/rss-widget/style.css"&gt;
 
@@ -166,11 +143,11 @@
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                         <div class="space-y-6">
-                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest text-center tracking-[0.2em]">Pratinjau Tema Terang</p>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Pratinjau Tema Terang</p>
                             <div id="rss-widget-preview-light" class="shadow-2xl rounded-2xl overflow-hidden"></div>
                         </div>
                         <div class="space-y-6">
-                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest text-center tracking-[0.2em]">Pratinjau Tema Gelap</p>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Pratinjau Tema Gelap</p>
                             <div id="rss-widget-preview-dark" class="shadow-2xl rounded-2xl overflow-hidden"></div>
                         </div>
                     </div>

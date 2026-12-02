@@ -16,23 +16,16 @@
                     <img loading="lazy" src="<?= base_url('Logo_BerAKHLAK.png') ?>" alt="ASN BerAKHLAK" width="120" height="30" class="h-8 w-auto">
                     <img loading="lazy" src="<?= base_url('Logo_EVP.png') ?>" alt="EVP" width="120" height="30" class="h-8 w-auto">
                 </div>
-                <div class="flex flex-wrap gap-3">
-                    <?php if ($fb = get_setting('social_facebook')): ?>
-                        <a href="<?= esc($fb) ?>" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Facebook Kami" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-blue-900 inline-flex items-center justify-center hover:text-sky-400 transition-all"><i class="fa-brands fa-fw fa-facebook-f text-xl"></i></a>
-                    <?php endif; ?>
-                    <?php if ($ig = get_setting('social_instagram')): ?>
-                        <a href="<?= esc($ig) ?>" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Instagram Kami" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-blue-900 inline-flex items-center justify-center hover:text-sky-400 transition-all"><i class="fa-brands fa-fw fa-instagram text-xl"></i></a>
-                    <?php endif; ?>
-                    <?php if ($yt = get_setting('social_youtube')): ?>
-                        <a href="<?= esc($yt) ?>" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Kanal YouTube Kami" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-blue-900 inline-flex items-center justify-center hover:text-sky-400 transition-all"><i class="fa-brands fa-fw fa-youtube text-xl"></i></a>
-                    <?php endif; ?>
-                    <?php if ($tk = get_setting('social_tiktok')): ?>
-                        <a href="<?= esc($tk) ?>" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi TikTok Kami" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-blue-900 inline-flex items-center justify-center hover:text-sky-400 transition-all"><i class="fa-brands fa-fw fa-tiktok text-xl"></i></a>
-                    <?php endif; ?>
-                    <?php if ($tw = get_setting('social_twitter')): ?>
-                        <a href="<?= esc($tw) ?>" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi X Twitter Kami" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-blue-900 inline-flex items-center justify-center hover:text-sky-400 transition-all"><i class="fa-brands fa-fw fa-x-twitter text-xl"></i></a>
-                    <?php endif; ?>
-                </div>
+                <?= view('components/social_links', [
+                    'links' => [
+                        'facebook'  => get_setting('social_facebook'),
+                        'instagram' => get_setting('social_instagram'),
+                        'youtube'   => get_setting('social_youtube'),
+                        'tiktok'    => get_setting('social_tiktok'),
+                        'twitter'   => get_setting('social_twitter'),
+                    ],
+                    'variant' => 'dark',
+                ]) ?>
             </div>
 
             <!-- Links -->

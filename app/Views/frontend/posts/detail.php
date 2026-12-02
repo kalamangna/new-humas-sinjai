@@ -11,28 +11,10 @@
 <?= $this->section('content') ?>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
-    <!-- Breadcrumb -->
-    <nav class="flex mb-6" aria-label="Breadcrumb">
-        <ol class="flex flex-wrap items-center gap-y-2 gap-x-1 md:gap-x-3 text-[10px] font-black uppercase tracking-[0.3em]">
-            <li class="inline-flex items-center">
-                <a href="<?= base_url('/') ?>" class="text-slate-500 hover:text-blue-800 transition-colors">
-                    <i class="fa-solid fa-fw fa-house mr-2 text-blue-800"></i>Beranda
-                </a>
-            </li>
-            <li>
-                <div class="flex items-center">
-                    <i class="fa-solid fa-fw fa-chevron-right text-slate-300 text-[8px] mx-3"></i>
-                    <a href="<?= base_url('posts') ?>" class="text-slate-500 hover:text-blue-800 transition-colors">Berita</a>
-                </div>
-            </li>
-            <li>
-                <div class="flex items-center">
-                    <i class="fa-solid fa-fw fa-chevron-right text-slate-300 text-[8px] mx-3"></i>
-                    <span class="text-slate-500 truncate max-w-[150px] md:max-w-none"><?= esc($post['title']) ?></span>
-                </div>
-            </li>
-        </ol>
-    </nav>
+    <?= view('components/breadcrumb', ['items' => [
+        ['label' => 'Berita', 'url' => base_url('posts')],
+        ['label' => $post['title']],
+    ]]) ?>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <!-- Main Content -->
@@ -135,13 +117,13 @@
 
                             <!-- WhatsApp -->
                             <a href="https://api.whatsapp.com/send?text=<?= urlencode($post['title'] . ' ' . $buildShareUrl('whatsapp')) ?>" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center min-h-10 px-4 sm:px-5 py-2.5 bg-[#25D366] text-white font-bold text-[10px] uppercase tracking-widest rounded-xl hover:opacity-90 transition-all shadow-sm">
+                                class="inline-flex items-center min-h-10 px-4 sm:px-5 py-2.5 bg-emerald-600 text-white font-bold text-[10px] uppercase tracking-widest rounded-xl hover:opacity-90 transition-all shadow-sm">
                                 <i class="fa-brands fa-fw fa-whatsapp mr-2 text-sm"></i>WhatsApp
                             </a>
 
                             <!-- Facebook -->
                             <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($buildShareUrl('facebook')) ?>" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center min-h-10 px-4 sm:px-5 py-2.5 bg-[#1877F2] text-white font-bold text-[10px] uppercase tracking-widest rounded-xl hover:opacity-90 transition-all shadow-sm">
+                                class="inline-flex items-center min-h-10 px-4 sm:px-5 py-2.5 bg-blue-600 text-white font-bold text-[10px] uppercase tracking-widest rounded-xl hover:opacity-90 transition-all shadow-sm">
                                 <i class="fa-brands fa-fw fa-facebook mr-2 text-sm"></i>Facebook
                             </a>
 
@@ -153,12 +135,12 @@
 
                             <!-- Telegram -->
                             <a href="https://t.me/share/url?url=<?= urlencode($buildShareUrl('telegram')) ?>&text=<?= urlencode($post['title']) ?>" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center min-h-10 px-4 sm:px-5 py-2.5 bg-[#0088cc] text-white font-bold text-[10px] uppercase tracking-widest rounded-xl hover:opacity-90 transition-all shadow-sm">
+                                class="inline-flex items-center min-h-10 px-4 sm:px-5 py-2.5 bg-sky-600 text-white font-bold text-[10px] uppercase tracking-widest rounded-xl hover:opacity-90 transition-all shadow-sm">
                                 <i class="fa-brands fa-fw fa-telegram mr-2 text-sm"></i>Telegram
                             </a>
 
                             <!-- Copy Link -->
-                            <button onclick="copyToClipboard(this)"
+                            <button type="button" onclick="copyToClipboard(this)"
                                 class="inline-flex items-center min-h-10 px-4 sm:px-5 py-2.5 bg-slate-100 text-slate-700 font-bold text-[10px] uppercase tracking-widest rounded-xl hover:bg-slate-200 transition-all border border-slate-200 shadow-sm">
                                 <i class="fa-solid fa-fw fa-link mr-2"></i>Salin Tautan
                             </button>

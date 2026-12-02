@@ -14,7 +14,6 @@
             body:not(.sidebar-expanded) .sidebar-item-text { opacity: 0; width: 0; overflow: hidden; display: none; }
             body:not(.sidebar-expanded) .sidebar-header { opacity: 0; height: 0; margin: 0; padding: 0; overflow: hidden; }
             body:not(.sidebar-expanded) .sidebar-header-container { border-top: none; }
-            body:not(.sidebar-expanded) #sidebar-footer-content { display: none; }
             body:not(.sidebar-expanded) #sidebar-logo-img { display: none; }
             body:not(.sidebar-expanded) #sidebar nav a { justify-content: center; padding-left: 0; padding-right: 0; }
             body:not(.sidebar-expanded) #sidebar nav a i { margin-right: 0; }

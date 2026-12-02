@@ -100,15 +100,5 @@
                 </div>
             <?php endif; ?>
         </nav>
-
-        <!-- Footer Sidebar -->
-        <div class="p-6 bg-slate-950/40 border-t border-slate-800" id="sidebar-footer-content">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                <span>Status Server</span>
-                <span class="flex items-center">
-                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5 animate-pulse"></span>Aktif
-                </span>
-            </div>
-        </div>
     </div>
 </aside>

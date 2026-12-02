@@ -51,12 +51,18 @@
                             <i class="fa-solid fa-fw fa-chevron-down ml-2 text-[10px] opacity-50"></i>
                         </button>
                         <div class="absolute left-0 mt-0 w-56 rounded-xl shadow-2xl bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:translate-y-1 transition-all duration-200 z-50">
-                            <div class="py-2">
-                                <a href="<?= base_url('profil/bupati') ?>" class="block px-4 py-3 text-xs font-black text-slate-700 hover:bg-blue-50 hover:text-blue-900 uppercase tracking-widest">Bupati Sinjai</a>
-                                <a href="<?= base_url('profil/wakil-bupati') ?>" class="block px-4 py-3 text-xs font-black text-slate-700 hover:bg-blue-50 hover:text-blue-900 uppercase tracking-widest">Wakil Bupati</a>
-                                <a href="<?= base_url('profil/sekda') ?>" class="block px-4 py-3 text-xs font-black text-slate-700 hover:bg-blue-50 hover:text-blue-900 uppercase tracking-widest">Sekretaris Daerah</a>
+                            <div class="p-2 space-y-1">
+                                <?php
+                                $profileNavItems = [
+                                    'profil/bupati' => 'Bupati Sinjai',
+                                    'profil/wakil-bupati' => 'Wakil Bupati',
+                                    'profil/sekda' => 'Sekretaris Daerah',
+                                ];
+                                foreach ($profileNavItems as $path => $label) : ?>
+                                    <a href="<?= base_url($path) ?>" class="block px-3 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest transition-colors <?= url_is($path) ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-900' ?>"><?= $label ?></a>
+                                <?php endforeach; ?>
                                 <div class="border-t border-slate-100 my-1"></div>
-                                <a href="<?= base_url('profil/pejabat-daerah') ?>" class="block px-4 py-3 text-xs font-black text-slate-700 hover:bg-blue-50 hover:text-blue-900 uppercase tracking-widest">Pejabat Daerah</a>
+                                <a href="<?= base_url('profil/pejabat-daerah') ?>" class="block px-3 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest transition-colors <?= url_is('profil/pejabat-daerah') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-900' ?>">Pejabat Daerah</a>
                             </div>
                         </div>
                     </div>
@@ -72,9 +78,9 @@
                             <i class="fa-solid fa-fw fa-chevron-down ml-2 text-[10px] opacity-50"></i>
                         </button>
                         <div class="absolute left-0 mt-0 w-56 rounded-xl shadow-2xl bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:translate-y-1 transition-all duration-200 z-50">
-                            <div class="py-2">
-                                <a href="<?= base_url('live/radio') ?>" class="block px-4 py-3 text-xs font-black text-slate-700 hover:bg-blue-50 hover:text-blue-900 uppercase tracking-widest">Suara Bersatu FM</a>
-                                <a href="<?= base_url('live/tv') ?>" class="block px-4 py-3 text-xs font-black text-slate-700 hover:bg-blue-50 hover:text-blue-900 uppercase tracking-widest">Sinjai TV</a>
+                            <div class="p-2 space-y-1">
+                                <a href="<?= base_url('live/radio') ?>" class="block px-3 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest transition-colors <?= url_is('live/radio') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-900' ?>">Suara Bersatu FM</a>
+                                <a href="<?= base_url('live/tv') ?>" class="block px-3 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest transition-colors <?= url_is('live/tv') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-900' ?>">Sinjai TV</a>
                             </div>
                         </div>
                     </div>
@@ -83,7 +89,7 @@
 
             <div class="hidden xl:flex items-center">
                 <form action="<?= base_url('search') ?>" method="get" class="relative">
-                    <input type="text" name="q" placeholder="Cari Berita..." required aria-label="Kata Kunci Pencarian"
+                    <input type="text" name="q" placeholder="Pembangunan, kesehatan, pendidikan" required aria-label="Kata Kunci Pencarian"
                         class="bg-blue-950 text-white placeholder-blue-400 text-xs font-bold uppercase tracking-wider rounded-xl border-none focus:ring-2 focus:ring-sky-500 pl-5 pr-12 py-3 w-72 shadow-inner transition-all">
                     <button type="submit" aria-label="Cari Berita" class="absolute right-0 top-0 h-full px-4 text-blue-400 hover:text-white transition-colors">
                         <i class="fa-solid fa-fw fa-search"></i>
@@ -133,11 +139,11 @@
                 <i class="fa-solid fa-fw fa-chevron-down text-[10px] transition-transform duration-300" id="mobile-profile-arrow"></i>
             </button>
             <div id="mobile-profile-menu" class="hidden pl-4 pr-2 mt-2 space-y-1 border-l-2 border-blue-800 ml-4">
-                <a href="<?= base_url('profil/bupati') ?>" class="flex items-center min-h-10 px-2 py-2.5 text-xs font-bold text-blue-100 hover:text-white">Bupati Sinjai</a>
-                <a href="<?= base_url('profil/wakil-bupati') ?>" class="flex items-center min-h-10 px-2 py-2.5 text-xs font-bold text-blue-100 hover:text-white">Wakil Bupati</a>
-                <a href="<?= base_url('profil/sekda') ?>" class="flex items-center min-h-10 px-2 py-2.5 text-xs font-bold text-blue-100 hover:text-white">Sekretaris Daerah</a>
+                <a href="<?= base_url('profil/bupati') ?>" class="flex items-center min-h-10 px-2 py-2.5 rounded-lg text-xs font-bold transition-colors <?= url_is('profil/bupati') ? 'bg-blue-800 text-white' : 'text-blue-100 hover:text-white' ?>">Bupati Sinjai</a>
+                <a href="<?= base_url('profil/wakil-bupati') ?>" class="flex items-center min-h-10 px-2 py-2.5 rounded-lg text-xs font-bold transition-colors <?= url_is('profil/wakil-bupati') ? 'bg-blue-800 text-white' : 'text-blue-100 hover:text-white' ?>">Wakil Bupati</a>
+                <a href="<?= base_url('profil/sekda') ?>" class="flex items-center min-h-10 px-2 py-2.5 rounded-lg text-xs font-bold transition-colors <?= url_is('profil/sekda') ? 'bg-blue-800 text-white' : 'text-blue-100 hover:text-white' ?>">Sekretaris Daerah</a>
                 <div class="border-t border-blue-900/50 my-2"></div>
-                <a href="<?= base_url('profil/pejabat-daerah') ?>" class="flex items-center min-h-10 px-2 py-2.5 text-xs font-bold text-blue-100 hover:text-white">Pejabat Daerah</a>
+                <a href="<?= base_url('profil/pejabat-daerah') ?>" class="flex items-center min-h-10 px-2 py-2.5 rounded-lg text-xs font-bold transition-colors <?= url_is('profil/pejabat-daerah') ? 'bg-blue-800 text-white' : 'text-blue-100 hover:text-white' ?>">Pejabat Daerah</a>
             </div>
         </div>
 
@@ -154,14 +160,14 @@
                 <i class="fa-solid fa-fw fa-chevron-down text-[10px] transition-transform duration-300" id="mobile-live-arrow"></i>
             </button>
             <div id="mobile-live-menu" class="hidden pl-4 pr-2 mt-2 space-y-1 border-l-2 border-blue-800 ml-4">
-                <a href="<?= base_url('live/radio') ?>" class="flex items-center min-h-10 px-2 py-2.5 text-xs font-bold text-blue-100 hover:text-white">Suara Bersatu FM</a>
-                <a href="<?= base_url('live/tv') ?>" class="flex items-center min-h-10 px-2 py-2.5 text-xs font-bold text-blue-100 hover:text-white">Sinjai TV</a>
+                <a href="<?= base_url('live/radio') ?>" class="flex items-center min-h-10 px-2 py-2.5 rounded-lg text-xs font-bold transition-colors <?= url_is('live/radio') ? 'bg-blue-800 text-white' : 'text-blue-100 hover:text-white' ?>">Suara Bersatu FM</a>
+                <a href="<?= base_url('live/tv') ?>" class="flex items-center min-h-10 px-2 py-2.5 rounded-lg text-xs font-bold transition-colors <?= url_is('live/tv') ? 'bg-blue-800 text-white' : 'text-blue-100 hover:text-white' ?>">Sinjai TV</a>
             </div>
         </div>
 
         <div class="pt-6">
             <form action="<?= base_url('search') ?>" method="get" class="relative">
-                <input type="text" name="q" placeholder="Cari Berita..." required aria-label="Kata Kunci Pencarian"
+                <input type="text" name="q" placeholder="Pembangunan, kesehatan, pendidikan" required aria-label="Kata Kunci Pencarian"
                     class="bg-blue-900 text-white placeholder-blue-400 text-xs font-bold uppercase tracking-wider rounded-xl border-none focus:ring-2 focus:ring-sky-500 pl-5 pr-12 py-4 w-full shadow-inner transition-all">
                 <button type="submit" aria-label="Cari Berita Mobile" class="absolute right-0 top-0 h-full px-4 text-blue-400 hover:text-white transition-colors">
                     <i class="fa-solid fa-fw fa-search"></i>

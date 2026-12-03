@@ -7,6 +7,10 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [2026-12-03]
+### Changed
+- **Urutan Berita Laporan Bulanan dan Harian (`PostModel`)**: Mengubah pengurutan pada `PostModel::getPostsByMonthYear()` dan `PostModel::getPostsByDate()` dari terbaru ke terlama (`published_at DESC`) menjadi kronologis terlama ke terbaru (`published_at ASC`, diikuti `id ASC` untuk waktu terbit yang sama).
+
 ## [2026-12-02]
 ### Added
 - **Komponen Reusable Halaman Publik (`components/social_links.php`, `components/breadcrumb.php`, `components/page_header.php`)**: Mengekstrak komponen murni tampilan untuk tautan media sosial, navigasi breadcrumb, dan header judul halaman lalu menerapkannya di seluruh halaman publik serta footer.

@@ -163,7 +163,8 @@ class PostModel extends Model
         $posts = $this->where('status', 'published')
             ->where('MONTH(published_at)', $month)
             ->where('YEAR(published_at)', $year)
-            ->orderBy('published_at', 'DESC')
+            ->orderBy('published_at', 'ASC')
+            ->orderBy('id', 'ASC')
             ->findAll();
 
         return $this->addGAData($posts);
@@ -176,7 +177,8 @@ class PostModel extends Model
     {
         $posts = $this->where('status', 'published')
             ->where('DATE(published_at)', $date)
-            ->orderBy('published_at', 'DESC')
+            ->orderBy('published_at', 'ASC')
+            ->orderBy('id', 'ASC')
             ->findAll();
 
         return $this->addGAData($posts);

@@ -7,6 +7,9 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Diubah
+- **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
+
 ## [2026-12-03]
 ### Changed
 - **Urutan Berita Laporan Bulanan dan Harian (`PostModel`)**: Mengubah pengurutan pada `PostModel::getPostsByMonthYear()` dan `PostModel::getPostsByDate()` dari terbaru ke terlama (`published_at DESC`) menjadi kronologis terlama ke terbaru (`published_at ASC`, diikuti `id ASC` untuk waktu terbit yang sama).

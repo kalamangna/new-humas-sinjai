@@ -6,8 +6,9 @@ Portal berita dan informasi publik Pemerintah Kabupaten Sinjai berbasis CodeIgni
 
 - Manajemen berita dengan editor teks kaya, galeri foto, dan hierarki kategori dua tingkat
 - Saran tag otomatis berbasis Google Gemini API serta optimasi gambar ke format WebP
-- Visualisasi statistik kunjungan Google Analytics 4 langsung pada dasbor admin
-- Pembuatan laporan PDF menggunakan Dompdf dan berbagi konten ke media sosial
+- Visualisasi statistik kunjungan Google Analytics 4 pada dasbor admin
+- Pembuatan laporan PDF dengan Dompdf dan berbagi konten ke media sosial
+- API berita publik baca-saja (`/api/v1`, dokumentasi pada `docs/api-berita.md`)
 
 ## Prasyarat Sistem
 

@@ -58,4 +58,32 @@ class CategoryModel extends Model
 
         return $categories;
     }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function getPublishedWithCountForApi(): array
+    {
+        $now = date('Y-m-d H:i:s');
+
+        $rows = $this->db->table('categories')
+            ->select('categories.id, categories.name, categories.slug, categories.parent_id, COUNT(DISTINCT posts.id) as post_count')
+            ->join('post_categories', 'post_categories.category_id = categories.id')
+            ->join('posts', 'posts.id = post_categories.post_id')
+            ->where('posts.status', 'published')
+            ->where('posts.published_at <=', $now)
+            ->groupBy('categories.id')
+            ->having('COUNT(DISTINCT posts.id) >=', 1)
+            ->orderBy('categories.name', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        return array_map(static fn (array $row): array => [
+            'id' => (int) $row['id'],
+            'name' => $row['name'],
+            'slug' => $row['slug'],
+            'parent_id' => $row['parent_id'] !== null ? (int) $row['parent_id'] : null,
+            'post_count' => (int) $row['post_count'],
+        ], $rows);
+    }
 }

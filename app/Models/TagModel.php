@@ -37,4 +37,31 @@ class TagModel extends Model
 
         return array_values(array_filter(array_column($rows, 'name')));
     }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function getPublishedWithCountForApi(): array
+    {
+        $now = date('Y-m-d H:i:s');
+
+        $rows = $this->db->table('tags')
+            ->select('tags.id, tags.name, tags.slug, COUNT(DISTINCT posts.id) as post_count')
+            ->join('post_tags', 'post_tags.tag_id = tags.id')
+            ->join('posts', 'posts.id = post_tags.post_id')
+            ->where('posts.status', 'published')
+            ->where('posts.published_at <=', $now)
+            ->groupBy('tags.id')
+            ->having('COUNT(DISTINCT posts.id) >=', 1)
+            ->orderBy('tags.name', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        return array_map(static fn (array $row): array => [
+            'id' => (int) $row['id'],
+            'name' => $row['name'],
+            'slug' => $row['slug'],
+            'post_count' => (int) $row['post_count'],
+        ], $rows);
+    }
 }

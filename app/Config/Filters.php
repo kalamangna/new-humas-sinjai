@@ -37,6 +37,7 @@ class Filters extends BaseFilters
         'auth'          => \App\Filters\Auth::class,
         'admin'         => \App\Filters\AdminFilter::class,
         'cachecontrol'  => \App\Filters\CacheControlFilter::class,
+        'apithrottle'   => \App\Filters\ApiThrottleFilter::class,
     ];
 
     /**

@@ -38,6 +38,15 @@ $routes->get('logout', 'Auth\Login::logout');
 $routes->add('login', 'Frontend\Home::error404');
 $routes->add('auth/login', 'Frontend\Home::error404');
 
+// Public News REST API v1
+$routes->group('api/v1', ['filter' => ['cors:publicApi', 'apithrottle:60,60']], static function ($routes) {
+    $routes->get('posts', 'Api\V1\NewsController::index');
+    $routes->get('posts/(:segment)', 'Api\V1\NewsController::show/$1');
+    $routes->get('categories', 'Api\V1\NewsController::categories');
+    $routes->get('tags', 'Api\V1\NewsController::tags');
+    $routes->options('(:any)', static fn () => service('response')->setStatusCode(204));
+});
+
 // API Routes (Protected by Admin Auth)
 $routes->group('api', ['filter' => 'admin'], static function ($routes) {
     $routes->post('tags/suggest', 'Api\TagSuggestion::suggest');

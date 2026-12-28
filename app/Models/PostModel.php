@@ -359,4 +359,151 @@ class PostModel extends Model
         $catIds = array_column($currentPost['categories'] ?? [], 'id');
         return $this->getRelatedNewsOptimized($currentPost['id'], $catIds, $currentPost['title'], $limit);
     }
+
+    /**
+     * Ambil daftar berita terbit untuk API publik tanpa memanggil Google Analytics.
+     *
+     * @param array{q?: string, category?: string, tag?: string, from?: string, to?: string, sort?: string} $filters
+     *
+     * @return array{items: list<array<string, mixed>>, total: int}
+     */
+    public function getPublishedForApi(array $filters, int $page, int $perPage): array
+    {
+        $now = date('Y-m-d H:i:s');
+        $builder = $this->db->table('posts')
+            ->select('posts.id, posts.title, posts.slug, posts.content, posts.thumbnail, posts.thumbnail_caption, posts.published_at, posts.updated_at')
+            ->where('posts.status', 'published')
+            ->where('posts.published_at <=', $now);
+
+        if (! empty($filters['q'])) {
+            $builder->groupStart()
+                ->like('posts.title', $filters['q'])
+                ->orLike('posts.content', $filters['q'])
+                ->groupEnd();
+        }
+
+        if (! empty($filters['category'])) {
+            $categorySubquery = $this->db->table('post_categories')
+                ->select('post_categories.post_id')
+                ->join('categories', 'categories.id = post_categories.category_id')
+                ->where('categories.slug', $filters['category']);
+            $builder->whereIn('posts.id', $categorySubquery);
+        }
+
+        if (! empty($filters['tag'])) {
+            $tagSubquery = $this->db->table('post_tags')
+                ->select('post_tags.post_id')
+                ->join('tags', 'tags.id = post_tags.tag_id')
+                ->where('tags.slug', $filters['tag']);
+            $builder->whereIn('posts.id', $tagSubquery);
+        }
+
+        if (! empty($filters['from'])) {
+            $builder->where('posts.published_at >=', $filters['from'] . ' 00:00:00');
+        }
+
+        if (! empty($filters['to'])) {
+            $builder->where('posts.published_at <=', $filters['to'] . ' 23:59:59');
+        }
+
+        $total = $builder->countAllResults(false);
+        $direction = ($filters['sort'] ?? 'latest') === 'oldest' ? 'ASC' : 'DESC';
+        $offset = ($page - 1) * $perPage;
+
+        $posts = $builder
+            ->orderBy('posts.published_at', $direction)
+            ->orderBy('posts.id', $direction)
+            ->limit($perPage, $offset)
+            ->get()
+            ->getResultArray();
+
+        return [
+            'items' => $this->attachTaxonomiesBatch($posts),
+            'total' => $total,
+        ];
+    }
+
+    public function getPublishedDetailForApi(string $slugOrId): ?array
+    {
+        $now = date('Y-m-d H:i:s');
+        $builder = $this->db->table('posts')
+            ->select('posts.id, posts.title, posts.slug, posts.content, posts.thumbnail, posts.thumbnail_caption, posts.published_at, posts.updated_at')
+            ->where('posts.status', 'published')
+            ->where('posts.published_at <=', $now);
+
+        if (ctype_digit($slugOrId)) {
+            $builder->groupStart()
+                ->where('posts.slug', $slugOrId)
+                ->orWhere('posts.id', (int) $slugOrId)
+                ->groupEnd();
+        } else {
+            $builder->where('posts.slug', $slugOrId);
+        }
+
+        $post = $builder->get()->getRowArray();
+        if (! $post) {
+            return null;
+        }
+
+        return $this->attachTaxonomiesBatch([$post])[0];
+    }
+
+    /**
+     * Ambil kategori dan tag secara batch untuk menghindari query N+1 pada respons API.
+     *
+     * @param list<array<string, mixed>> $posts
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function attachTaxonomiesBatch(array $posts): array
+    {
+        if ($posts === []) {
+            return [];
+        }
+
+        $postIds = array_map(static fn (array $post): int => (int) $post['id'], $posts);
+
+        $categoriesMap = [];
+        $categoryRows = $this->db->table('post_categories')
+            ->select('post_categories.post_id, categories.id, categories.name, categories.slug')
+            ->join('categories', 'categories.id = post_categories.category_id')
+            ->whereIn('post_categories.post_id', $postIds)
+            ->orderBy('categories.name', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        foreach ($categoryRows as $row) {
+            $categoriesMap[(int) $row['post_id']][] = [
+                'id' => (int) $row['id'],
+                'name' => $row['name'],
+                'slug' => $row['slug'],
+            ];
+        }
+
+        $tagsMap = [];
+        $tagRows = $this->db->table('post_tags')
+            ->select('post_tags.post_id, tags.id, tags.name, tags.slug')
+            ->join('tags', 'tags.id = post_tags.tag_id')
+            ->whereIn('post_tags.post_id', $postIds)
+            ->orderBy('tags.name', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        foreach ($tagRows as $row) {
+            $tagsMap[(int) $row['post_id']][] = [
+                'id' => (int) $row['id'],
+                'name' => $row['name'],
+                'slug' => $row['slug'],
+            ];
+        }
+
+        foreach ($posts as &$post) {
+            $postId = (int) $post['id'];
+            $post['categories'] = $categoriesMap[$postId] ?? [];
+            $post['tags'] = $tagsMap[$postId] ?? [];
+        }
+        unset($post);
+
+        return $posts;
+    }
 }

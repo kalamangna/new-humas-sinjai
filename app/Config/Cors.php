@@ -102,4 +102,45 @@ class Cors extends BaseConfig
          */
         'maxAge' => 7200,
     ];
+
+    /**
+     * Konfigurasi CORS khusus API berita publik (/api/v1/*).
+     *
+     * @var array{
+     *      allowedOrigins: list<string>,
+     *      allowedOriginsPatterns: list<string>,
+     *      supportsCredentials: bool,
+     *      allowedHeaders: list<string>,
+     *      exposedHeaders: list<string>,
+     *      allowedMethods: list<string>,
+     *      maxAge: int,
+     *  }
+     */
+    public array $publicApi = [
+        'allowedOrigins' => [],
+        'allowedOriginsPatterns' => [
+            'https?://([a-zA-Z0-9-]+\.)*sinjaikab\.go\.id',
+        ],
+        'supportsCredentials' => false,
+        'allowedHeaders' => ['Accept', 'Content-Type', 'Origin'],
+        'exposedHeaders' => ['Retry-After', 'X-RateLimit-Limit', 'X-RateLimit-Remaining'],
+        'allowedMethods' => ['GET', 'OPTIONS'],
+        'maxAge' => 7200,
+    ];
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        // Izinkan penyesuaian origin CORS API publik melalui .env tanpa mengubah kode.
+        $envOrigins = env('API_CORS_ALLOWED_ORIGINS');
+        if (is_string($envOrigins) && trim($envOrigins) !== '') {
+            $this->publicApi['allowedOrigins'] = array_values(array_filter(array_map('trim', explode(',', $envOrigins))));
+        }
+
+        $envPatterns = env('API_CORS_ALLOWED_ORIGIN_PATTERNS');
+        if (is_string($envPatterns) && trim($envPatterns) !== '') {
+            $this->publicApi['allowedOriginsPatterns'] = array_values(array_filter(array_map('trim', explode(',', $envPatterns))));
+        }
+    }
 }

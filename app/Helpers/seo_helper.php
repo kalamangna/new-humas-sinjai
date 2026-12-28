@@ -6,23 +6,30 @@ if (!function_exists('generate_seo_tags')) {
      */
     function generate_seo_tags(array $data = []): string
     {
-        $title = isset($data['title']) ? esc($data['title']) . ' - Humas Sinjai' : 'Humas Sinjai - Portal Berita Resmi Pemerintah Kabupaten Sinjai';
-        $description = isset($data['description']) ? esc(limit_char($data['description'], 160)) : 'Portal Berita Resmi Pemerintah Kabupaten Sinjai #samasamaki';
-        $keywords = isset($data['keywords']) ? esc($data['keywords']) : 'Humas Sinjai, Berita Sinjai, Sinjai, Pemerintah Kabupaten Sinjai';
-        $author = isset($data['author']) ? esc($data['author']) : 'Humas Sinjai';
-        $image = isset($data['image']) ? $data['image'] : base_url('meta.png');
+        $escapeAttr = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $title = !empty($data['title'])
+            ? $escapeAttr(trim(strip_tags((string) $data['title']))) . ' - Humas Sinjai'
+            : 'Humas Sinjai - Portal Berita Resmi Pemerintah Kabupaten Sinjai';
+        $rawDescription = !empty($data['description'])
+            ? limit_char((string) $data['description'], 160)
+            : 'Portal Berita Resmi Pemerintah Kabupaten Sinjai #samasamaki';
+        $description = $escapeAttr($rawDescription);
+        $rawKeywords = trim((string) ($data['keywords'] ?? ''));
+        $keywords = $escapeAttr($rawKeywords !== '' ? $rawKeywords : 'Humas Sinjai, Berita Sinjai, Sinjai, Pemerintah Kabupaten Sinjai');
+        $author = $escapeAttr((string) ($data['author'] ?? 'Humas Sinjai'));
+        $image = (string) ($data['image'] ?? base_url('meta.png'));
         $url = current_url();
         $baseUrlTrimmed = rtrim(base_url(), '/');
 
         if (!empty($data['canonical'])) {
-            $canonical = $data['canonical'];
+            $canonical = (string) $data['canonical'];
         } elseif (rtrim($url, '/') === $baseUrlTrimmed) {
             $canonical = base_url();
         } else {
             $canonical = rtrim($url, '/');
         }
 
-        $robots = !empty($data['robots']) ? esc($data['robots']) : 'index, follow, max-image-preview:large';
+        $robots = !empty($data['robots']) ? $escapeAttr((string) $data['robots']) : 'index, follow, max-image-preview:large';
         
         $ext = strtolower(pathinfo(parse_url($image, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
         if ($ext === 'png') {
@@ -33,9 +40,10 @@ if (!function_exists('generate_seo_tags')) {
             $imageType = 'image/jpeg';
         }
 
-        $ogType = !empty($data['type']) ? esc((string) $data['type'], 'attr') : 'website';
-        $canonicalEscaped = esc($canonical, 'attr');
-        $imageEscaped = esc($image, 'attr');
+        // Gunakan htmlspecialchars agar URL tetap https:// utuh (esc('attr') CI4 mengubah : dan / menjadi entitas hex).
+        $ogType = !empty($data['type']) ? $escapeAttr((string) $data['type']) : 'website';
+        $canonicalEscaped = $escapeAttr($canonical);
+        $imageEscaped = $escapeAttr($image);
 
         $tags = [
             '<title>' . $title . '</title>',
@@ -73,11 +81,19 @@ if (!function_exists('generate_seo_tags')) {
 if (!function_exists('limit_char')) {
     function limit_char(string $str, int $limit = 160): string
     {
-        $str = strip_tags($str);
-        if (strlen($str) <= $limit) {
-            return $str;
+        $plain = html_entity_decode(strip_tags($str), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $normalized = trim((string) preg_replace('/\s+/u', ' ', $plain));
+        if (mb_strlen($normalized, 'UTF-8') <= $limit) {
+            return $normalized;
         }
-        return substr($str, 0, $limit - 3) . '...';
+
+        $truncated = mb_substr($normalized, 0, max(1, $limit - 3), 'UTF-8');
+        $lastSpace = mb_strrpos($truncated, ' ', 0, 'UTF-8');
+        if ($lastSpace !== false && $lastSpace > (int) ($limit * 0.6)) {
+            $truncated = mb_substr($truncated, 0, $lastSpace, 'UTF-8');
+        }
+
+        return rtrim($truncated, " \t\n\r\0\x0B.,;:") . '...';
     }
 }
 

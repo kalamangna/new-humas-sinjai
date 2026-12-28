@@ -74,8 +74,9 @@ class Home extends BaseController
 
         $data['seo'] = $this->seoData;
         $data['seo']['title'] = $post['title'];
-        $data['seo']['description'] = substr(strip_tags($post['content']), 0, 160);
-        $data['seo']['keywords'] = implode(', ', array_column($post['tags'] ?? [], 'name'));
+        $data['seo']['description'] = limit_char((string) ($post['content'] ?? ''), 160);
+        $tagNames = array_filter(array_column($post['tags'] ?? [], 'name'));
+        $data['seo']['keywords'] = !empty($tagNames) ? implode(', ', $tagNames) : $this->seoData['keywords'];
         
         // Use media helper for OG image resolution with fallback to thumbnail
         $data['seo']['image'] = getOgImage(($post['slug'] ?? '') . '.jpg', $post['thumbnail'] ?? '');
@@ -354,6 +355,7 @@ class Home extends BaseController
         $this->response->setStatusCode(404);
         $data['seo'] = $this->seoData;
         $data['seo']['title'] = 'Halaman Tidak Ditemukan';
+        $data['seo']['robots'] = 'noindex, nofollow';
         return view('errors/html/error_404_frontend', $data);
     }
 }

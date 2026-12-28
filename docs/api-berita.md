@@ -43,8 +43,8 @@ Contoh respons `200 OK`:
       "excerpt": "Pemerintah Kabupaten Sinjai menggelar Musrenbang RKPD di ruang pola kantor bupati.",
       "thumbnail": "https://humas.sinjaikab.go.id/v1/uploads/thumbnails/2026/12/contoh.jpg",
       "thumbnail_caption": "Suasana pembukaan Musrenbang RKPD.",
-      "published_at": "2026-12-28 08:30:00",
-      "updated_at": "2026-12-28 09:00:00",
+      "published_at": "2026-12-28T08:30:00+08:00",
+      "updated_at": "2026-12-28T09:00:00+08:00",
       "categories": [
         { "id": 2, "name": "Pemerintahan", "slug": "pemerintahan" }
       ],

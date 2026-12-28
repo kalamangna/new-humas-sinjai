@@ -225,8 +225,8 @@ class NewsController extends ResourceController
             'excerpt' => self::makeExcerpt($cleanContent),
             'thumbnail' => $thumbnailUrl,
             'thumbnail_caption' => ($post['thumbnail_caption'] ?? null) !== '' ? ($post['thumbnail_caption'] ?? null) : null,
-            'published_at' => $post['published_at'] ?? null,
-            'updated_at' => $post['updated_at'] ?? null,
+            'published_at' => self::formatIsoDate($post['published_at'] ?? null),
+            'updated_at' => self::formatIsoDate($post['updated_at'] ?? null),
             'categories' => array_values($post['categories'] ?? []),
             'tags' => array_values($post['tags'] ?? []),
         ];
@@ -364,6 +364,25 @@ class NewsController extends ResourceController
 
         $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
         return in_array($scheme, ['http', 'https', 'mailto'], true);
+    }
+
+    private static function formatIsoDate(mixed $value): ?string
+    {
+        if (! is_string($value)) {
+            return null;
+        }
+
+        $trimmed = trim($value);
+        if ($trimmed === '' || $trimmed === '0000-00-00 00:00:00') {
+            return null;
+        }
+
+        try {
+            $timezone = new \DateTimeZone(config('App')->appTimezone ?: 'Asia/Makassar');
+            return (new \DateTimeImmutable($trimmed, $timezone))->format(DATE_ATOM);
+        } catch (\Exception) {
+            return null;
+        }
     }
 
     private static function isValidDate(string $value): bool

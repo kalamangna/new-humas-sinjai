@@ -15,6 +15,7 @@ Berkas ini mencatat perubahan proyek mengikuti format [Keep a Changelog](https:/
 - **Penyederhanaan Prosa dan Komentar (`docs/api-berita.md`, `README.md`, `CHANGELOG.md`, file PHP API v1)**: Menghapus kalimat pasif, adverbia, dan komentar yang mengulang nama method pada dokumentasi dan file PHP API v1 tanpa mengubah fakta teknis.
 
 ### Diperbaiki
+- **Format Offset Zona Waktu API v1 (`NewsController`, `docs/api-berita.md`, `tests/unit/NewsApiV1Test.php`)**: Memformat `published_at` dan `updated_at` ke ISO 8601 (`DATE_ATOM`) memakai `Config\App::$appTimezone` (`Asia/Makassar`, `+08:00`) dan mengubah nilai kosong atau `0000-00-00 00:00:00` menjadi `null`.
 - **Header `Cache-Control` dan Base URL Dokumentasi (`NewsController`, `CacheControlFilter`, `docs/api-berita.md`)**: Memanggil `removeHeader('Cache-Control')` sebelum `setHeader('Cache-Control', ...)` agar nilai default `no-store` dari CI4 tidak menumpuk pada respons API dan publik, serta memperbarui Base URL dan contoh pada `docs/api-berita.md` menjadi `https://humas.sinjaikab.go.id/v1/api/v1`.
 
 ## [2026-12-03]

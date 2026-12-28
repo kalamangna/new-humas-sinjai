@@ -100,6 +100,8 @@ final class NewsApiV1Test extends CIUnitTestCase
         $this->assertSame(base_url('post/judul-berita'), $listItem['url']);
         $this->assertSame(base_url('uploads/thumbnails/2026/12/foto.jpg'), $listItem['thumbnail']);
         $this->assertSame('Isi berita', $listItem['excerpt']);
+        $this->assertSame('2026-12-28T08:00:00+08:00', $listItem['published_at']);
+        $this->assertSame('2026-12-28T09:00:00+08:00', $listItem['updated_at']);
         $this->assertArrayNotHasKey('content', $listItem);
         $this->assertArrayNotHasKey('views', $listItem);
         $this->assertArrayNotHasKey('author_name', $listItem);
@@ -107,5 +109,9 @@ final class NewsApiV1Test extends CIUnitTestCase
         $detailItem = NewsController::formatPost($raw, true);
         $this->assertArrayHasKey('content', $detailItem);
         $this->assertSame('<p>Isi <strong>berita</strong></p>', $detailItem['content']);
+
+        $zeroDate = NewsController::formatPost(['published_at' => '0000-00-00 00:00:00', 'updated_at' => ''], false);
+        $this->assertNull($zeroDate['published_at']);
+        $this->assertNull($zeroDate['updated_at']);
     }
 }

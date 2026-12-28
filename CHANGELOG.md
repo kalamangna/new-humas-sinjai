@@ -14,6 +14,9 @@ Berkas ini mencatat perubahan proyek mengikuti format [Keep a Changelog](https:/
 - **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan `README.md` menjadi empat bagian baku (`Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, `Perintah Operasional Utama`) dan menambahkan butir API berita publik `/api/v1`.
 - **Penyederhanaan Prosa dan Komentar (`docs/api-berita.md`, `README.md`, `CHANGELOG.md`, file PHP API v1)**: Menghapus kalimat pasif, adverbia, dan komentar yang mengulang nama method pada dokumentasi dan file PHP API v1 tanpa mengubah fakta teknis.
 
+### Diperbaiki
+- **Header `Cache-Control` dan Base URL Dokumentasi (`NewsController`, `CacheControlFilter`, `docs/api-berita.md`)**: Memanggil `removeHeader('Cache-Control')` sebelum `setHeader('Cache-Control', ...)` agar nilai default `no-store` dari CI4 tidak menumpuk pada respons API dan publik, serta memperbarui Base URL dan contoh pada `docs/api-berita.md` menjadi `https://humas.sinjaikab.go.id/v1/api/v1`.
+
 ## [2026-12-03]
 ### Changed
 - **Urutan Berita Laporan Bulanan dan Harian (`PostModel`)**: Mengubah pengurutan pada `PostModel::getPostsByMonthYear()` dan `PostModel::getPostsByDate()` dari terbaru ke terlama (`published_at DESC`) menjadi kronologis terlama ke terbaru (`published_at ASC`, diikuti `id ASC` untuk waktu terbit yang sama).

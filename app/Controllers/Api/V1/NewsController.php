@@ -393,6 +393,7 @@ class NewsController extends ResourceController
 
         return $this->response
             ->setStatusCode(200)
+            ->removeHeader('Cache-Control')
             ->setHeader('Cache-Control', 'public, max-age=' . self::CACHE_TTL_SECONDS . ', stale-while-revalidate=60')
             ->setJSON($payload);
     }
@@ -401,6 +402,7 @@ class NewsController extends ResourceController
     {
         return $this->response
             ->setStatusCode($statusCode)
+            ->removeHeader('Cache-Control')
             ->setHeader('Cache-Control', 'no-store')
             ->setJSON([
                 'status' => 'error',

@@ -5,7 +5,7 @@ Gunakan endpoint REST JSON baca-saja ini untuk integrasi portal Pemerintah Kabup
 Base URL:
 
 ```text
-https://humas.sinjaikab.go.id/api/v1
+https://humas.sinjaikab.go.id/v1/api/v1
 ```
 
 ## Endpoint
@@ -39,9 +39,9 @@ Contoh respons `200 OK`:
       "id": 128,
       "title": "Pemkab Sinjai Gelar Musrenbang RKPD",
       "slug": "pemkab-sinjai-gelar-musrenbang-rkpd",
-      "url": "https://humas.sinjaikab.go.id/post/pemkab-sinjai-gelar-musrenbang-rkpd",
+      "url": "https://humas.sinjaikab.go.id/v1/post/pemkab-sinjai-gelar-musrenbang-rkpd",
       "excerpt": "Pemerintah Kabupaten Sinjai menggelar Musrenbang RKPD di ruang pola kantor bupati.",
-      "thumbnail": "https://humas.sinjaikab.go.id/uploads/thumbnails/2026/12/contoh.jpg",
+      "thumbnail": "https://humas.sinjaikab.go.id/v1/uploads/thumbnails/2026/12/contoh.jpg",
       "thumbnail_caption": "Suasana pembukaan Musrenbang RKPD.",
       "published_at": "2026-12-28 08:30:00",
       "updated_at": "2026-12-28 09:00:00",
@@ -109,11 +109,11 @@ Kode status galat: `400` untuk parameter salah, `404` jika berita tidak ada, dan
 ## Contoh Integrasi
 
 ```bash
-curl "https://humas.sinjaikab.go.id/api/v1/posts?per_page=5&sort=latest"
+curl "https://humas.sinjaikab.go.id/v1/api/v1/posts?per_page=5&sort=latest"
 ```
 
 ```javascript
-const res = await fetch('https://humas.sinjaikab.go.id/api/v1/posts?per_page=5');
+const res = await fetch('https://humas.sinjaikab.go.id/v1/api/v1/posts?per_page=5');
 if (!res.ok) {
   throw new Error(`HTTP ${res.status}`);
 }

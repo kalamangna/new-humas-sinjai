@@ -33,21 +33,26 @@ if (!function_exists('generate_seo_tags')) {
             $imageType = 'image/jpeg';
         }
 
+        $ogType = !empty($data['type']) ? esc((string) $data['type'], 'attr') : 'website';
+        $canonicalEscaped = esc($canonical, 'attr');
+        $imageEscaped = esc($image, 'attr');
+
         $tags = [
             '<title>' . $title . '</title>',
             '<meta name="description" content="' . $description . '">',
             '<meta name="keywords" content="' . $keywords . '">',
             '<meta name="author" content="' . $author . '">',
-            '<meta name="image" content="' . $image . '">',
+            '<meta name="image" content="' . $imageEscaped . '">',
             '<meta name="robots" content="' . $robots . '">',
-            '<link rel="canonical" href="' . $canonical . '">',
+            '<link rel="canonical" href="' . $canonicalEscaped . '">',
             '',
             '<!-- Open Graph -->',
+            '<meta property="og:locale" content="id_ID">',
             '<meta property="og:title" content="' . $title . '">',
             '<meta property="og:description" content="' . $description . '">',
-            '<meta property="og:type" content="' . (isset($data['type']) ? $data['type'] : 'article') . '">',
-            '<meta property="og:url" content="' . $canonical . '">',
-            '<meta property="og:image" content="' . $image . '">',
+            '<meta property="og:type" content="' . $ogType . '">',
+            '<meta property="og:url" content="' . $canonicalEscaped . '">',
+            '<meta property="og:image" content="' . $imageEscaped . '">',
             '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">',
             '<meta property="og:image:type" content="' . $imageType . '">',
@@ -57,7 +62,7 @@ if (!function_exists('generate_seo_tags')) {
             '<meta name="twitter:card" content="summary_large_image">',
             '<meta name="twitter:title" content="' . $title . '">',
             '<meta name="twitter:description" content="' . $description . '">',
-            '<meta name="twitter:image" content="' . $image . '">',
+            '<meta name="twitter:image" content="' . $imageEscaped . '">',
         ];
 
         return implode("
@@ -82,29 +87,27 @@ if (!function_exists('generate_schema_org')) {
      */
     function generate_schema_org(): string
     {
+        $sameAs = array_values(array_filter([
+            function_exists('get_setting') ? get_setting('social_facebook') : null,
+            function_exists('get_setting') ? get_setting('social_instagram') : null,
+            function_exists('get_setting') ? get_setting('social_youtube') : null,
+            function_exists('get_setting') ? get_setting('social_tiktok') : null,
+            function_exists('get_setting') ? get_setting('social_twitter') : null,
+        ]));
+
         $schema = [
             '@context' => 'https://schema.org',
             '@type' => 'Organization',
             'name' => 'Humas Sinjai',
             'url' => base_url(),
             'logo' => base_url('logo.png'),
-            'contactPoint' => [
-                '@type' => 'ContactPoint',
-                'telephone' => '+62-XXX-XXXX-XXXX',
-                'contactType' => 'customer service',
-                'areaServed' => 'ID',
-                'availableLanguage' => 'Indonesian'
-            ],
-            'sameAs' => [
-                'https://www.facebook.com/FP.KabupatenSinjai',
-                'https://www.instagram.com/sinjaikab',
-                'https://www.youtube.com/@SINJAITV',
-                'https://www.tiktok.com/@pemkabsinjai',
-                'https://x.com/sinjaikab'
-            ]
         ];
 
-        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>';
+        if ($sameAs !== []) {
+            $schema['sameAs'] = $sameAs;
+        }
+
+        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) . '</script>';
     }
 }
 
@@ -114,8 +117,17 @@ if (!function_exists('generate_schema_news')) {
      */
     function generate_schema_news(array $post): string
     {
-        $publishedAt = isset($post['published_at']) ? date('c', strtotime($post['published_at'])) : date('c', strtotime($post['created_at']));
-        $modifiedAt = isset($post['updated_at']) ? date('c', strtotime($post['updated_at'])) : $publishedAt;
+        $rawPublished = $post['published_at'] ?? ($post['created_at'] ?? null);
+        $publishedTs = (is_string($rawPublished) && $rawPublished !== '' && $rawPublished !== '0000-00-00 00:00:00')
+            ? strtotime($rawPublished)
+            : false;
+        $publishedAt = $publishedTs !== false ? date('c', $publishedTs) : date('c');
+
+        $rawModified = $post['updated_at'] ?? null;
+        $modifiedTs = (is_string($rawModified) && $rawModified !== '' && $rawModified !== '0000-00-00 00:00:00')
+            ? strtotime($rawModified)
+            : false;
+        $modifiedAt = $modifiedTs !== false ? date('c', $modifiedTs) : $publishedAt;
         
         $schema = [
             '@context' => 'https://schema.org',
@@ -146,7 +158,7 @@ if (!function_exists('generate_schema_news')) {
             'description' => limit_char($post['content'], 160)
         ];
 
-        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>';
+        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) . '</script>';
     }
 }
 
@@ -182,7 +194,7 @@ if (!function_exists('generate_schema_breadcrumb')) {
             'itemListElement' => $itemListElement
         ];
 
-        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>';
+        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) . '</script>';
     }
 }
 
@@ -207,7 +219,7 @@ if (!function_exists('generate_schema_website')) {
             ]
         ];
 
-        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>';
+        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) . '</script>';
     }
 }
 

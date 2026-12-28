@@ -35,23 +35,23 @@
             <div class="flex flex-wrap gap-2 mb-6">
                 <?php foreach ($post['categories'] as $category) : ?>
                     <a href="<?= base_url('category/' . esc($category['slug'])) ?>" 
-                        class="px-3 py-1 bg-blue-50 text-blue-900 text-[8px] font-black uppercase tracking-widest rounded-lg hover:bg-blue-100 transition-colors border border-blue-100">
+                        class="inline-flex items-center px-3 py-1.5 bg-blue-50 text-blue-900 text-[11px] font-black uppercase tracking-widest rounded-lg hover:bg-blue-100 transition-colors border border-blue-100">
                         <?= esc($category['name']) ?>
                     </a>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
 
-        <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500 font-black uppercase tracking-[0.2em]">
+        <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600 font-black uppercase tracking-[0.15em]">
             <span class="flex items-center">
-                <i class="fa-regular fa-fw fa-calendar-days mr-2 text-blue-900"></i>
+                <i class="fa-regular fa-fw fa-calendar-days mr-2 text-blue-900" aria-hidden="true"></i>
                 <?php
                     $dateField = $post['published_at'] ?: ($post['created_at'] ?: date('Y-m-d'));
                     echo format_date($dateField, 'date_only');
                 ?>
             </span>
             <span class="flex items-center">
-                <i class="fa-regular fa-fw fa-user mr-2 text-blue-900"></i>
+                <i class="fa-regular fa-fw fa-user mr-2 text-blue-900" aria-hidden="true"></i>
                 <?= esc($post['author_name'] ?? 'Admin') ?>
             </span>
         </div>

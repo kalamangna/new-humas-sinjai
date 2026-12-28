@@ -19,7 +19,7 @@
 
         <?php foreach ($pager->links() as $link) : ?>
             <li>
-                <a href="<?= $link['uri'] ?>" 
+                <a href="<?= $link['uri'] ?>" <?= $link['active'] ? 'aria-current="page"' : '' ?>
                     class="flex items-center justify-center min-w-10 h-10 px-3 font-bold text-sm md:text-base transition-colors rounded-lg <?= $link['active'] ? 'bg-blue-900 text-white border-blue-900' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 hover:text-blue-900' ?>">
                     <?= $link['title'] ?>
                 </a>

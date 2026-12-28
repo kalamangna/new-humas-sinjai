@@ -4,32 +4,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const indicators = document.querySelectorAll('.carousel-indicator');
     const nextBtn = document.getElementById('next-slide');
     const prevBtn = document.getElementById('prev-slide');
+    const pauseBtn = document.getElementById('carousel-pause');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let currentSlide = 0;
     let autoPlayTimer = null;
+    let isPaused = prefersReducedMotion;
 
-    function preloadSlideImage(slideEl) {
-        if (!slideEl) return;
-        const img = slideEl.querySelector('img[data-src]');
-        if (img) {
-            img.src = img.getAttribute('data-src');
-            img.removeAttribute('data-src');
-        }
-        const srcsetImg = slideEl.querySelector('img[data-srcset]');
-        if (srcsetImg) {
-            srcsetImg.srcset = srcsetImg.getAttribute('data-srcset');
-            srcsetImg.removeAttribute('data-srcset');
+    function stopAutoPlay() {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+    }
+
+    function updatePauseButton() {
+        if (!pauseBtn) return;
+        pauseBtn.setAttribute('aria-pressed', String(isPaused));
+        pauseBtn.setAttribute('aria-label', isPaused ? 'Putar ulang slide' : 'Jeda slide');
+        const icon = pauseBtn.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-play', isPaused);
+            icon.classList.toggle('fa-pause', !isPaused);
         }
     }
 
     function showSlide(index) {
         if (!slides.length) return;
         index = (index + slides.length) % slides.length;
-
-        preloadSlideImage(slides[index]);
-        // Preload next slide in advance
-        if (slides.length > 1) {
-            preloadSlideImage(slides[(index + 1) % slides.length]);
-        }
 
         slides.forEach((s, i) => {
             if (i === index) {
@@ -55,20 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
         currentSlide = index;
     }
 
-    function startAutoPlay() {
-        if (slides.length <= 1) return;
-        clearInterval(autoPlayTimer);
+    function startAutoPlay(delay = 7000) {
+        if (slides.length <= 1 || isPaused) return;
+        stopAutoPlay();
         autoPlayTimer = setInterval(() => {
             showSlide(currentSlide + 1);
-        }, 7000);
+        }, delay);
     }
 
     function resetAutoPlay() {
-        if (slides.length <= 1) return;
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = setInterval(() => {
-            showSlide(currentSlide + 1);
-        }, 10000);
+        startAutoPlay(10000);
     }
 
     if (nextBtn) {
@@ -85,7 +80,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Indicator direct click navigation
+    if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+            isPaused = !isPaused;
+            updatePauseButton();
+            if (isPaused) {
+                stopAutoPlay();
+            } else {
+                startAutoPlay();
+            }
+        });
+    }
+
     indicators.forEach((ind, i) => {
         ind.addEventListener('click', () => {
             showSlide(i);
@@ -93,8 +99,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Touch Swipe Support for Mobile
     if (carousel && slides.length > 1) {
+        carousel.addEventListener('mouseenter', stopAutoPlay);
+        carousel.addEventListener('mouseleave', () => startAutoPlay());
+        carousel.addEventListener('focusin', stopAutoPlay);
+        carousel.addEventListener('focusout', (e) => {
+            if (!carousel.contains(e.relatedTarget)) {
+                startAutoPlay();
+            }
+        });
+
         let touchStartX = 0;
         let touchStartY = 0;
 
@@ -112,10 +126,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Trigger horizontal swipe if horizontal movement > 40px and dominant over vertical scroll
             if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
                 if (diffX < 0) {
-                    // Swiped Left -> Next Slide
                     showSlide(currentSlide + 1);
                 } else {
-                    // Swiped Right -> Previous Slide
                     showSlide(currentSlide - 1);
                 }
                 resetAutoPlay();
@@ -123,6 +135,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    // Start initial autoplay
+    updatePauseButton();
     startAutoPlay();
 });

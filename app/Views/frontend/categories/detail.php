@@ -42,7 +42,7 @@
         <!-- Pagination -->
         <?php if (isset($pager) && $pager->getPageCount('posts') > 1) : ?>
             <div class="mt-10 md:mt-12 flex flex-col md:flex-row items-center justify-between gap-4 border-t-2 border-slate-100 pt-8 md:pt-12">
-                <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                <div class="text-[11px] font-black text-slate-600 uppercase tracking-widest">
                     Menampilkan <span class="text-slate-900"><?= number_format($pager->getCurrentPage('posts') * $pager->getPerPage('posts') - ($pager->getPerPage('posts') - 1), 0, ',', '.') ?>-<?= number_format(min($pager->getCurrentPage('posts') * $pager->getPerPage('posts'), $pager->getTotal('posts')), 0, ',', '.') ?></span> dari <span class="text-blue-800"><?= number_format($pager->getTotal('posts'), 0, ',', '.') ?></span> Berita
                 </div>
                 <div>

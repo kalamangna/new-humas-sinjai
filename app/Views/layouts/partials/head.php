@@ -1,6 +1,6 @@
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <?= generate_seo_tags($seo ?? []) ?>
 
@@ -10,9 +10,12 @@
 
     <!-- Favicon -->
     <link rel="icon" href="<?= base_url('logo.png') ?>" type="image/png">
+    <link rel="apple-touch-icon" href="<?= base_url('logo.png') ?>">
+    <meta name="theme-color" content="#1e3a8a">
 
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/app.css') ?>">
+    <?= $this->renderSection('styles') ?>
 
     <!-- Font Awesome (Non-blocking Asynchronous Load) -->
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style">

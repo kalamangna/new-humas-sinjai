@@ -23,7 +23,7 @@
                                 $imgSrc = filter_var($imgPath, FILTER_VALIDATE_URL) ? $imgPath : (!empty($imgPath) ? base_url($imgPath) : '');
                             ?>
                             <?php if (!empty($imgSrc)) : ?>
-                                <img loading="lazy" src="<?= $imgSrc ?>" alt="<?= esc($profile['name']) ?>" 
+                                <img fetchpriority="high" decoding="async" src="<?= $imgSrc ?>" alt="<?= esc($profile['name']) ?>" width="256" height="320"
                                     class="w-48 h-auto md:w-64 rounded-3xl shadow-2xl border-8 border-slate-50 mx-auto transform hover:scale-105 transition-transform duration-500">
                             <?php else : ?>
                                 <div class="w-48 h-64 md:w-64 md:h-80 bg-slate-50 rounded-3xl shadow-inner border-4 border-dashed border-slate-200 flex items-center justify-center mx-auto">

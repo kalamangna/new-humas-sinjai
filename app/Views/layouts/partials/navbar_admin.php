@@ -13,13 +13,13 @@
     </div>
 
     <div class="flex items-center space-x-2 sm:space-x-6">
-        <a href="<?= base_url('/') ?>" target="_blank" class="hidden sm:flex items-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors">
+        <a href="<?= base_url('/') ?>" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors">
             <i class="fa-solid fa-fw fa-up-right-from-square mr-2"></i>Lihat Situs
         </a>
 
         <!-- User Dropdown -->
         <div class="relative group">
-            <button class="flex items-center space-x-2 sm:space-x-3 focus:outline-none py-2" aria-label="Menu Pengguna">
+            <button type="button" class="flex items-center space-x-2 sm:space-x-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 py-2" aria-label="Menu Pengguna">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 bg-slate-100 border border-slate-200 rounded-full flex items-center justify-center text-blue-800 font-black flex-shrink-0 text-xs sm:text-sm">
                     <?= substr(session()->get('name') ?? 'A', 0, 1) ?>
                 </div>
@@ -38,7 +38,7 @@
                     <a href="<?= base_url('admin/settings') ?>" class="flex items-center px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">
                         <i class="fa-solid fa-fw fa-gear w-5 text-slate-400"></i>Pengaturan Akun
                     </a>
-                    <a href="<?= base_url('/') ?>" target="_blank" class="flex sm:hidden items-center px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    <a href="<?= base_url('/') ?>" target="_blank" rel="noopener noreferrer" class="flex sm:hidden items-center px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">
                         <i class="fa-solid fa-fw fa-up-right-from-square w-5 text-slate-400"></i>Lihat Situs
                     </a>
                     <div class="border-t border-slate-100 my-1"></div>

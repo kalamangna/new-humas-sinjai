@@ -22,7 +22,7 @@
                     <i class="fa-solid fa-fw fa-map-marker-alt text-xl"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Alamat Kantor</h2>
+                    <h2 class="text-[11px] font-black text-slate-600 uppercase tracking-widest mb-3">Alamat Kantor</h2>
                     <p class="text-slate-900 font-bold leading-relaxed tracking-tight text-base sm:text-lg break-words">
                         <?= esc(get_setting('contact_address')) ?>
                     </p>
@@ -35,7 +35,7 @@
                     <i class="fa-solid fa-fw fa-envelope text-xl"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Email Resmi</h2>
+                    <h2 class="text-[11px] font-black text-slate-600 uppercase tracking-widest mb-3">Email Resmi</h2>
                     <p class="text-slate-900 font-bold leading-relaxed tracking-tight text-base sm:text-lg break-all">
                         <?= esc(get_setting('contact_email')) ?>
                     </p>
@@ -49,7 +49,7 @@
                     <i class="fa-solid fa-fw fa-share-nodes text-xl"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Koneksi Digital</h2>
+                    <h2 class="text-[11px] font-black text-slate-600 uppercase tracking-widest mb-3">Koneksi Digital</h2>
                     <?= view('components/social_links', [
                         'links' => [
                             'facebook'  => get_setting('social_facebook'),
@@ -73,8 +73,8 @@
                     class="absolute inset-0 w-full h-full border-0 grayscale opacity-80"
                     allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6">
-                    <a href="<?= esc(get_setting('contact_map_link')) ?>" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-blue-800 text-white font-black text-[10px] uppercase tracking-widest rounded-xl shadow-xl hover:bg-blue-900 transition-all flex items-center">
-                        <i class="fa-solid fa-fw fa-directions mr-2 text-base"></i>Buka Navigasi
+                    <a href="<?= esc(get_setting('contact_map_link')) ?>" target="_blank" rel="noopener noreferrer" class="min-h-11 px-6 py-3 bg-blue-800 text-white font-black text-[11px] uppercase tracking-widest rounded-xl shadow-xl hover:bg-blue-900 transition-all inline-flex items-center">
+                        <i class="fa-solid fa-fw fa-directions mr-2 text-base" aria-hidden="true"></i>Buka Navigasi
                     </a>
                 </div>
             </div>
@@ -87,7 +87,7 @@
             <h2 class="text-2xl md:text-4xl font-black text-white mb-6 tracking-tight uppercase">Punya Pengaduan atau Aspirasi?</h2>
             <p class="text-slate-400 mb-8 max-w-2xl mx-auto font-medium leading-relaxed">Gunakan Layanan Aspirasi dan Pengaduan Online Rakyat untuk menyampaikan aspirasi atau pengaduan secara langsung kepada instansi berwenang.</p>
             <a href="https://lapor.go.id/" target="_blank" rel="noopener noreferrer" class="inline-block bg-white p-5 rounded-2xl hover:shadow-2xl hover:shadow-blue-900/40 transition-all hover:-translate-y-1">
-                <img loading="lazy" src="<?= base_url('lapor.png') ?>" alt="Lapor" class="h-16 w-auto">
+                <img loading="lazy" src="<?= base_url('lapor.png') ?>" alt="Layanan Pengaduan SP4N-LAPOR!" class="h-16 w-auto">
             </a>
             <p class="mt-8 text-blue-500 font-black text-[10px] uppercase tracking-widest italic">#BeraniLAPORUntukPerubahan</p>
         </div>

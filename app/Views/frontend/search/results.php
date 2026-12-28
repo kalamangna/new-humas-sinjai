@@ -15,7 +15,7 @@
         'title' => 'Pencarian Berita',
         'subtitleHtml' => !empty($query)
             ? 'Menampilkan hasil untuk kata kunci: <span class="text-blue-800 font-black italic">"' . esc($query) . '"</span>'
-            : 'Silakan masukkan kata kunci untuk memulai pencarian.',
+            : 'Masukkan kata kunci untuk mencari berita.',
     ]) ?>
 
     <?php if (!empty($posts)) : ?>
@@ -25,7 +25,7 @@
                 <i class="fa-solid fa-fw fa-circle-info text-white text-xl"></i>
             </div>
             <p class="text-slate-700 font-bold uppercase tracking-wider text-[11px]">
-                Ditemukan <span class="text-blue-800 text-lg mx-1"><?= number_format(count($posts), 0, ',', '.') ?></span> Berita yang relevan dengan pencarian anda.
+                Menampilkan <span class="text-blue-800 text-lg mx-1"><?= number_format(count($posts), 0, ',', '.') ?></span> berita pada halaman ini.
             </p>
         </div>
 
@@ -39,7 +39,7 @@
         <!-- Pagination -->
         <?php if (isset($pager) && $pager->getPageCount() > 1) : ?>
             <div class="mt-10 md:mt-12 flex flex-col md:flex-row items-center justify-between gap-4 border-t-2 border-slate-100 pt-8 md:pt-12">
-                <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                <div class="text-[11px] font-black text-slate-600 uppercase tracking-widest">
                     Menampilkan <span class="text-slate-900"><?= number_format($pager->getCurrentPage() * $pager->getPerPage() - ($pager->getPerPage() - 1), 0, ',', '.') ?>-<?= number_format(min($pager->getCurrentPage() * $pager->getPerPage(), $pager->getTotal()), 0, ',', '.') ?></span> dari <span class="text-blue-800"><?= number_format($pager->getTotal(), 0, ',', '.') ?></span> Berita
                 </div>
                 <div>

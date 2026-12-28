@@ -31,7 +31,7 @@ $iconSizeClass = $variant === 'dark' ? 'text-lg' : 'text-sm';
         }
     ?>
         <a href="<?= esc($url) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= esc($meta['label']) ?>" class="<?= $itemClass ?>">
-            <i class="fa-brands fa-fw <?= $meta['icon'] ?> <?= $iconSizeClass ?>"></i>
+            <i class="fa-brands fa-fw <?= $meta['icon'] ?> <?= $iconSizeClass ?>" aria-hidden="true"></i>
         </a>
     <?php endforeach; ?>
 </div>

@@ -22,7 +22,7 @@
                              srcset="<?= $slideSrcMobile ?> 768w, <?= $slideSrcDesktop ?> 1440w"
                              sizes="(max-width: 768px) 100vw, 1280px"
                              class="w-full h-full object-contain block" 
-                             alt="Slide <?= $index + 1 ?>" 
+                             alt="Banner informasi <?= $index + 1 ?>" 
                              width="1440" height="456" 
                              <?= $index === 0 ? 'fetchpriority="high"' : 'decoding="async"' ?>>
                     </div>
@@ -37,12 +37,17 @@
             </button>
 
             <!-- Indicators -->
-            <div class="flex absolute bottom-2 sm:bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-30 space-x-1 items-center">
+            <div class="flex absolute bottom-2 sm:bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-30 items-center">
                 <?php foreach ($slides as $index => $slide): ?>
-                    <button aria-label="Ke slide <?= $index + 1 ?>" class="carousel-indicator p-1.5 sm:p-2 focus:outline-none" data-index="<?= $index ?>">
+                    <button type="button" aria-label="Ke slide <?= $index + 1 ?>" class="carousel-indicator min-w-9 min-h-9 sm:min-w-10 sm:min-h-10 flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400" data-index="<?= $index ?>">
                         <span class="block h-2 md:h-2.5 rounded-full transition-all border border-white/20 pointer-events-none <?= $index === 0 ? 'bg-blue-600 w-6 md:w-8' : 'bg-white/50 w-2 md:w-2.5' ?>"></span>
                     </button>
                 <?php endforeach; ?>
+                <?php if (count($slides) > 1): ?>
+                    <button type="button" id="carousel-pause" aria-label="Jeda slide" aria-pressed="false" class="ml-1 min-w-9 min-h-9 sm:min-w-10 sm:min-h-10 inline-flex items-center justify-center rounded-full bg-blue-950/60 hover:bg-blue-900 text-white border border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition-colors">
+                        <i class="fa-solid fa-fw fa-pause text-[10px]" aria-hidden="true"></i>
+                    </button>
+                <?php endif; ?>
             </div>
         </div>
         <?php endif; ?>
@@ -68,7 +73,7 @@
                 <!-- Kiri: Headline Utama (65%) -->
                 <div class="lg:col-span-8">
                     <?php $headline = $posts[0]; ?>
-                    <article class="group bg-white rounded-3xl sm:rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden border border-slate-200 h-full flex flex-col">
+                    <article class="group bg-white rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden border border-slate-200 h-full flex flex-col">
                         <div class="relative aspect-video overflow-hidden bg-slate-100">
                             <a href="<?= base_url('post/' . esc($headline['slug'] ?? '')) ?>" class="block h-full w-full">
                                 <?php 
@@ -86,7 +91,7 @@
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                                 <?php else: ?>
                                     <div class="w-full h-full flex items-center justify-center">
-                                        <i class="fa-solid fa-fw fa-image text-slate-300 text-6xl"></i>
+                                        <i class="fa-solid fa-fw fa-image text-slate-300 text-6xl" aria-hidden="true"></i>
                                     </div>
                                 <?php endif; ?>
                             </a>
@@ -95,7 +100,7 @@
                             <?php if (!empty($headline['categories'])) : ?>
                                 <div class="flex flex-wrap gap-2 mb-4">
                                     <?php foreach ($headline['categories'] as $category) : ?>
-                                        <a href="<?= base_url('category/' . esc($category['slug'])) ?>" class="px-4 py-1 bg-blue-50 text-blue-900 text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-blue-100 transition-colors border border-blue-100">
+                                        <a href="<?= base_url('category/' . esc($category['slug'])) ?>" class="inline-flex items-center min-h-10 px-4 py-2 bg-blue-50 text-blue-900 text-[11px] font-black uppercase tracking-widest rounded-lg hover:bg-blue-100 transition-colors border border-blue-100">
                                             <?= esc($category['name']) ?>
                                         </a>
                                     <?php break; endforeach; ?>
@@ -114,11 +119,11 @@
 
                             <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500 font-black uppercase tracking-[0.2em]">
                                 <span class="flex items-center">
-                                    <i class="fa-regular fa-fw fa-calendar-days mr-2 text-blue-900"></i>
+                                    <i class="fa-regular fa-fw fa-calendar-days mr-2 text-blue-900" aria-hidden="true"></i>
                                     <?= format_date($headline['published_at'] ?: ($headline['created_at'] ?: date('Y-m-d')), 'date_only') ?>
                                 </span>
                                 <span class="flex items-center">
-                                    <i class="fa-regular fa-fw fa-user mr-2 text-blue-900"></i>
+                                    <i class="fa-regular fa-fw fa-user mr-2 text-blue-900" aria-hidden="true"></i>
                                     <?= esc($headline['author_name'] ?? 'Admin') ?>
                                 </span>
                             </div>
@@ -141,7 +146,7 @@
                                             <img loading="lazy" decoding="async" src="<?= $pThumbSrc ?>" alt="<?= esc($post['title']) ?>" width="128" height="128" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                                         <?php else: ?>
                                             <div class="w-full h-full flex items-center justify-center">
-                                                <i class="fa-solid fa-fw fa-image text-slate-200 text-2xl"></i>
+                                                <i class="fa-solid fa-fw fa-image text-slate-200 text-2xl" aria-hidden="true"></i>
                                             </div>
                                         <?php endif; ?>
                                     </a>
@@ -149,7 +154,7 @@
                                 <div class="flex-1 py-1 pr-2 min-w-0">
                                     <?php if (!empty($post['categories'])) : ?>
                                         <div class="mb-2">
-                                            <span class="inline-block max-w-full truncate text-[9px] font-black uppercase tracking-widest text-blue-800 bg-blue-50 px-2 py-1 rounded-md">
+                                            <span class="inline-block max-w-full truncate text-[11px] font-black uppercase tracking-widest text-blue-800 bg-blue-50 px-2 py-1 rounded-md">
                                                 <?= esc($post['categories'][0]['name']) ?>
                                             </span>
                                         </div>
@@ -159,8 +164,8 @@
                                             <?= esc($post['title']) ?>
                                         </a>
                                     </h3>
-                                    <div class="mt-3 text-[9px] font-bold text-slate-500 uppercase tracking-widest flex items-center">
-                                        <i class="fa-regular fa-fw fa-calendar-days mr-1.5 text-slate-300"></i>
+                                    <div class="mt-3 text-[11px] font-bold text-slate-600 uppercase tracking-widest flex items-center">
+                                        <i class="fa-regular fa-fw fa-calendar-days mr-1.5 text-slate-400" aria-hidden="true"></i>
                                         <?= format_date($post['published_at'] ?: ($post['created_at'] ?: date('Y-m-d')), 'date_only') ?>
                                     </div>
                                 </div>
@@ -173,7 +178,7 @@
             <!-- View All -->
             <div class="mt-12 text-center">
                 <a href="<?= base_url('posts') ?>" class="inline-flex items-center justify-center w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-blue-900 text-white font-black uppercase tracking-[0.3em] text-xs rounded-2xl shadow-2xl shadow-blue-900/30 hover:bg-blue-950 hover:-translate-y-1 transition-all duration-300">
-                    <i class="fa-solid fa-fw fa-list-ul mr-4"></i>
+                    <i class="fa-solid fa-fw fa-list-ul mr-4" aria-hidden="true"></i>
                     Lihat Semua Berita
                 </a>
             </div>
@@ -181,11 +186,11 @@
         <?php else: ?>
             <div class="bg-white rounded-3xl p-6 sm:p-12 md:p-16 text-center shadow-sm border border-slate-200 max-w-xl mx-auto">
                 <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-5 text-slate-300">
-                    <i class="fa-solid fa-fw fa-inbox text-2xl"></i>
+                    <i class="fa-solid fa-fw fa-inbox text-2xl" aria-hidden="true"></i>
                 </div>
-                <h2 class="text-xl font-black text-slate-900 mb-6 tracking-tight uppercase">Belum ada berita yang diterbitkan</h2>
+                <h2 class="text-xl font-black text-slate-900 mb-6 tracking-tight uppercase">Belum ada berita terbit</h2>
                 <a href="<?= base_url('/') ?>" class="inline-flex items-center h-11 px-6 bg-blue-800 text-white font-black uppercase tracking-widest text-xs rounded-xl hover:bg-blue-900 transition-all shadow-sm">
-                    <i class="fa-solid fa-fw fa-arrows-rotate mr-2"></i>Muat Ulang Halaman
+                    <i class="fa-solid fa-fw fa-arrows-rotate mr-2" aria-hidden="true"></i>Muat Ulang Halaman
                 </a>
             </div>
         <?php endif; ?>    
@@ -215,13 +220,13 @@
             <!-- View All -->
             <div class="mt-12 text-center">
                 <a href="<?= base_url('program-prioritas') ?>" class="inline-flex items-center justify-center w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-blue-900 text-white font-black uppercase tracking-[0.3em] text-xs rounded-2xl shadow-2xl shadow-blue-900/30 hover:bg-blue-950 hover:-translate-y-1 transition-all duration-300">
-                    <i class="fa-solid fa-fw fa-star mr-4"></i>
+                    <i class="fa-solid fa-fw fa-star mr-4" aria-hidden="true"></i>
                     Lihat Semua Program
                 </a>
             </div>
         <?php else: ?>
             <div class="text-center py-8">
-                <p class="text-slate-400 text-sm italic">Belum ada publikasi program prioritas saat ini.</p>
+                <p class="text-slate-600 text-sm italic">Belum ada publikasi program prioritas saat ini.</p>
             </div>
         <?php endif; ?>
     </div>
@@ -239,7 +244,7 @@
         <div class="flex-1 flex flex-wrap gap-2.5 justify-center lg:justify-start">
             <?php if (!empty($trending_tags)): ?>
                 <?php foreach ($trending_tags as $tag): ?>
-                    <a href="<?= base_url('tag/' . esc($tag['slug'])) ?>" class="px-4 py-2 bg-blue-800/40 hover:bg-orange-500 text-blue-100 hover:text-white border border-blue-700/50 hover:border-orange-500 transition-all duration-300 rounded-xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap shadow-sm hover:-translate-y-0.5">
+                    <a href="<?= base_url('tag/' . esc($tag['slug'])) ?>" class="inline-flex items-center min-h-10 px-4 py-2 bg-blue-800/40 hover:bg-orange-500 text-blue-100 hover:text-white border border-blue-700/50 hover:border-orange-500 transition-all duration-300 rounded-xl text-[11px] font-black uppercase tracking-widest whitespace-nowrap shadow-sm hover:-translate-y-0.5">
                         <?= esc($tag['name']) ?>
                     </a>
                 <?php endforeach; ?>
@@ -264,7 +269,7 @@
         <?php if (!empty($popular_posts)): ?>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
                 <?php foreach ($popular_posts as $index => $popular): ?>
-                    <article class="group relative flex flex-col bg-white rounded-[2rem] p-3 border border-slate-100 shadow-sm hover:shadow-2xl hover:border-blue-100 transition-all duration-500 hover:-translate-y-2 overflow-hidden h-full">
+                    <article class="group relative flex flex-col bg-white rounded-3xl p-3 border border-slate-100 shadow-sm hover:shadow-2xl hover:border-blue-100 transition-all duration-500 hover:-translate-y-2 overflow-hidden h-full">
                         
                         <!-- Image Container with Rank Badge -->
                         <div class="relative w-full aspect-video rounded-2xl overflow-hidden mb-5 bg-slate-100">
@@ -282,7 +287,7 @@
                                     <img loading="lazy" decoding="async" src="<?= $pThumbSrc ?>" alt="<?= esc($popular['title']) ?>" width="400" height="225" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                                 <?php else: ?>
                                     <div class="w-full h-full flex items-center justify-center">
-                                        <i class="fa-solid fa-fw fa-image text-slate-300 text-3xl"></i>
+                                        <i class="fa-solid fa-fw fa-image text-slate-300 text-3xl" aria-hidden="true"></i>
                                     </div>
                                 <?php endif; ?>
                             </a>
@@ -292,7 +297,7 @@
                         <div class="flex-1 flex flex-col px-3 pb-3">
                             <?php if (!empty($popular['categories'])) : ?>
                                 <div class="mb-3">
-                                    <span class="text-[9px] font-black uppercase tracking-widest text-blue-800 bg-blue-50 px-2 py-1 rounded-md">
+                                    <span class="text-[11px] font-black uppercase tracking-widest text-blue-800 bg-blue-50 px-2 py-1 rounded-md">
                                         <?= esc($popular['categories'][0]['name']) ?>
                                     </span>
                                 </div>
@@ -306,11 +311,11 @@
                             
                             <div class="flex items-center justify-between text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-auto border-t border-slate-100 pt-4">
                                 <span class="flex items-center">
-                                    <i class="fa-regular fa-fw fa-calendar-days mr-2 text-slate-300"></i>
+                                    <i class="fa-regular fa-fw fa-calendar-days mr-2 text-slate-400" aria-hidden="true"></i>
                                     <?= format_date($popular['published_at'] ?? 'now', 'date_only') ?>
                                 </span>
                                 <span class="flex items-center text-orange-700 bg-orange-50 px-2 py-1 rounded-md">
-                                    <i class="fa-regular fa-fw fa-eye mr-1.5"></i>
+                                    <i class="fa-regular fa-fw fa-eye mr-1.5" aria-hidden="true"></i>
                                     <?= number_format($popular['views'] ?? 0, 0, ',', '.') ?>
                                 </span>
                             </div>
@@ -320,7 +325,7 @@
             </div>
         <?php else: ?>
             <div class="text-center py-8">
-                <p class="text-slate-400 text-sm italic">Belum ada data popularitas berita.</p>
+                <p class="text-slate-600 text-sm italic">Belum ada data berita populer.</p>
             </div>
         <?php endif; ?>
     </div>

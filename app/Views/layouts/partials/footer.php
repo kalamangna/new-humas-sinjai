@@ -1,6 +1,6 @@
 <!-- Footer -->
 <footer class="bg-slate-950 text-slate-400 mt-12 md:mt-20 border-t-8 border-blue-900">
-    <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 items-start">
             <!-- Info -->
             <div class="space-y-6 text-left">
@@ -14,7 +14,7 @@
                 <!-- Logos: BerAKHLAK & EVP -->
                 <div class="flex items-center space-x-4 mt-6 bg-white/95 p-3 rounded-2xl w-fit shadow-lg border border-slate-700/50">
                     <img loading="lazy" src="<?= base_url('Logo_BerAKHLAK.png') ?>" alt="ASN BerAKHLAK" width="120" height="30" class="h-8 w-auto">
-                    <img loading="lazy" src="<?= base_url('Logo_EVP.png') ?>" alt="EVP" width="120" height="30" class="h-8 w-auto">
+                    <img loading="lazy" src="<?= base_url('Logo_EVP.png') ?>" alt="Employer Value Proposition Bangga Melayani Bangsa" width="120" height="30" class="h-8 w-auto">
                 </div>
                 <?= view('components/social_links', [
                     'links' => [
@@ -33,12 +33,12 @@
                 <h3 class="text-white font-black text-xs uppercase tracking-[0.3em] mb-5 sm:mb-8 lg:mb-10 flex items-center">
                     <span class="w-2 h-6 bg-blue-800 mr-4 rounded-full"></span>Navigasi
                 </h3>
-                <ul class="space-y-4 text-xs font-bold uppercase tracking-widest">
-                    <li><a href="<?= base_url('/') ?>" class="hover:text-sky-400 flex items-center transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500"></i>Beranda</a></li>
-                    <li><a href="<?= base_url('about') ?>" class="hover:text-sky-400 flex items-center transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500"></i>Tentang Kami</a></li>
-                    <li><a href="<?= base_url('contact') ?>" class="hover:text-sky-400 flex items-center transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500"></i>Hubungi Kami</a></li>
-                    <li><a href="<?= base_url('widget') ?>" class="hover:text-sky-400 flex items-center transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500"></i>Panduan Widget</a></li>
-                    <li><a href="<?= base_url('rss') ?>" class="hover:text-sky-400 flex items-center transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500"></i>RSS Feed</a></li>
+                <ul class="space-y-1 text-xs font-bold uppercase tracking-widest">
+                    <li><a href="<?= base_url('/') ?>" class="hover:text-sky-400 flex items-center min-h-10 transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500" aria-hidden="true"></i>Beranda</a></li>
+                    <li><a href="<?= base_url('about') ?>" class="hover:text-sky-400 flex items-center min-h-10 transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500" aria-hidden="true"></i>Tentang Kami</a></li>
+                    <li><a href="<?= base_url('contact') ?>" class="hover:text-sky-400 flex items-center min-h-10 transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500" aria-hidden="true"></i>Hubungi Kami</a></li>
+                    <li><a href="<?= base_url('widget') ?>" class="hover:text-sky-400 flex items-center min-h-10 transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500" aria-hidden="true"></i>Panduan Widget</a></li>
+                    <li><a href="<?= base_url('rss') ?>" class="hover:text-sky-400 flex items-center min-h-10 transition-colors"><i class="fa-solid fa-fw fa-chevron-right text-[8px] mr-3 opacity-30 text-blue-500" aria-hidden="true"></i>RSS Feed</a></li>
                 </ul>
             </div>
 
@@ -65,7 +65,7 @@
                     <span class="w-2 h-6 bg-blue-800 mr-4 rounded-full"></span>Pengaduan
                 </h3>
                 <a href="https://lapor.go.id/" target="_blank" rel="noopener noreferrer" class="inline-block bg-white p-4 rounded-2xl shadow-2xl hover:shadow-blue-900/20 transition-all hover:-translate-y-1">
-                    <img loading="lazy" decoding="async" src="<?= base_url('lapor.png') ?>" alt="Lapor" width="200" height="56" class="h-14 w-auto">
+                    <img loading="lazy" decoding="async" src="<?= base_url('lapor.png') ?>" alt="Layanan Pengaduan SP4N-LAPOR!" width="200" height="56" class="h-14 w-auto">
                 </a>
                 <p class="mt-6 text-[10px] font-black text-blue-500 uppercase tracking-widest italic">Sampaikan Aspirasi Anda</p>
             </div>
@@ -73,7 +73,7 @@
 
         <div class="border-t border-slate-900 mt-12 md:mt-20 pt-8 md:pt-10 flex flex-col md:flex-row justify-between items-center text-center md:text-left text-[10px] tracking-[0.2em] uppercase font-black space-y-4 md:space-y-0">
             <p class="text-slate-400">&copy; <?= date('Y') ?> <?= esc(get_setting('site_name')) ?></p>
-            <p class="text-slate-400 text-[8px]"><?= esc(get_setting('developer_name')) ?></p>
+            <p class="text-slate-400 text-[10px]"><?= esc(get_setting('developer_name')) ?></p>
         </div>
     </div>
 </footer>

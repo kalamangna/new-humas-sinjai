@@ -19,7 +19,7 @@
             <!-- Integrated Radio Visual & Play Button -->
             <div class="relative w-52 h-52 sm:w-64 sm:h-64 mx-auto mb-8">
                 <button type="button" id="play-btn" aria-label="Putar atau hentikan siaran radio" class="relative w-52 h-52 sm:w-64 sm:h-64 bg-slate-900 rounded-3xl flex flex-col items-center justify-center shadow-2xl ring-4 ring-slate-50 overflow-hidden hover:scale-105 active:scale-95 transition-all duration-500 group/btn">
-                    <img src="<?= base_url('sbfm.png') ?>" class="absolute w-36 sm:w-48 h-auto opacity-20 group-hover/btn:scale-110 transition-transform duration-[3s] object-contain" alt="Logo">
+                    <img src="<?= base_url('sbfm.png') ?>" class="absolute w-36 sm:w-48 h-auto opacity-20 group-hover/btn:scale-110 transition-transform duration-[3s] object-contain" alt="" aria-hidden="true">
                     
                     <div class="relative z-10 flex flex-col items-center space-y-6">
                         <!-- 1. Equalizer (Top) -->
@@ -55,16 +55,16 @@
 
             <!-- Audio Player -->
             <div class="w-full max-w-xs mx-auto">
-                <p id="status-msg" class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-6">Siap diputar</p>
+                <p id="status-msg" aria-live="polite" class="text-xs font-bold uppercase tracking-widest text-slate-600 mb-6">Siap diputar</p>
 
                 <audio id="radio-player" class="hidden">
                     <source src="<?= esc($stream_url) ?>" type="audio/mpeg">
                 </audio>
 
                 <div class="space-y-6">
-                    <div class="flex items-center space-x-4 bg-slate-50 px-6 py-4 rounded-2xl border border-slate-100">
-                        <button type="button" id="mute-btn" aria-label="Bisukan atau aktifkan suara" class="text-slate-400 hover:text-blue-800 transition-colors"><i id="volume-icon" class="fa-solid fa-volume-high text-base"></i></button>
-                        <input type="range" id="volume-slider" aria-label="Pengatur volume radio" min="0" max="1" step="0.01" value="1" class="flex-1 accent-blue-800 h-1 bg-slate-200 rounded-full cursor-pointer appearance-none">
+                    <div class="flex items-center space-x-3 bg-slate-50 px-4 sm:px-6 py-3 rounded-2xl border border-slate-100">
+                        <button type="button" id="mute-btn" aria-label="Bisukan atau aktifkan suara" class="min-w-10 min-h-10 inline-flex items-center justify-center rounded-lg text-slate-600 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800 transition-colors"><i id="volume-icon" class="fa-solid fa-volume-high text-base" aria-hidden="true"></i></button>
+                        <input type="range" id="volume-slider" aria-label="Pengatur volume radio" min="0" max="1" step="0.01" value="1" class="flex-1 accent-blue-800 h-2 rounded-full cursor-pointer touch-pan-x py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800">
                     </div>
                 </div>
             </div>
@@ -74,11 +74,13 @@
 
 <style>
     @keyframes equalizer { 0%, 100% { height: 15%; } 50% { height: 100%; } }
-    .playing .bar-1 { animation: equalizer 0.8s ease-in-out infinite; }
-    .playing .bar-2 { animation: equalizer 1.2s ease-in-out infinite 0.1s; }
-    .playing .bar-3 { animation: equalizer 0.9s ease-in-out infinite 0.2s; }
-    .playing .bar-4 { animation: equalizer 1.1s ease-in-out infinite 0.3s; }
-    .playing .bar-5 { animation: equalizer 1.0s ease-in-out infinite 0.4s; }
+    @media (prefers-reduced-motion: no-preference) {
+        .playing .bar-1 { animation: equalizer 0.8s ease-in-out infinite; }
+        .playing .bar-2 { animation: equalizer 1.2s ease-in-out infinite 0.1s; }
+        .playing .bar-3 { animation: equalizer 0.9s ease-in-out infinite 0.2s; }
+        .playing .bar-4 { animation: equalizer 1.1s ease-in-out infinite 0.3s; }
+        .playing .bar-5 { animation: equalizer 1.0s ease-in-out infinite 0.4s; }
+    }
 </style>
 
 
@@ -102,7 +104,7 @@
             audio.load();
             audio.play().then(() => updateUI(true)).catch(() => {
                 if (statusMsg) {
-                    statusMsg.innerText = 'Gagal memuat siaran';
+                    statusMsg.innerText = 'Siaran gagal dimuat. Tekan putar untuk mencoba lagi.';
                     statusMsg.classList.add('text-red-600');
                 }
                 showLoading(false);
@@ -110,7 +112,7 @@
         } else {
             audio.pause();
             updateUI(false);
-            if (statusMsg) statusMsg.innerText = 'Siaran Dihentikan';
+            if (statusMsg) statusMsg.innerText = 'Dijeda';
         }
     });
 
@@ -131,8 +133,8 @@
             playIcon.classList.replace('fa-play', 'fa-pause');
             playIcon.classList.remove('ml-1');
             if (statusMsg) {
-                statusMsg.innerText = 'Streaming Aktif';
-                statusMsg.classList.replace('text-slate-500', 'text-red-600');
+                statusMsg.innerText = 'Sedang diputar';
+                statusMsg.classList.replace('text-slate-600', 'text-red-600');
             }
             showLoading(false);
 
@@ -145,8 +147,8 @@
             playIcon.classList.add('ml-1');
             showLoading(false);
             if (statusMsg) {
-                statusMsg.innerText = 'Siaran Dihentikan';
-                statusMsg.classList.replace('text-red-600', 'text-slate-500');
+                statusMsg.innerText = 'Dijeda';
+                statusMsg.classList.replace('text-red-600', 'text-slate-600');
             }
 
             equalizer.classList.remove('playing');
@@ -175,7 +177,7 @@
     audio.addEventListener('playing', () => showLoading(false));
     audio.addEventListener('error', () => { 
         if (statusMsg) {
-            statusMsg.innerText = 'Siaran Offline'; 
+            statusMsg.innerText = 'Siaran sedang tidak tersedia. Coba beberapa saat lagi.'; 
             statusMsg.classList.add('text-red-600'); 
         }
         updateUI(false); 
